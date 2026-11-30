@@ -1607,4 +1607,71 @@ setInterval(function(){
 }, 700);
 })();
 </script>
-</body></html>
+<script id="fl-unwedge77">
+// Frontline v77 — unwedge layer (appended by Muse; core game untouched).
+// Bug: a soldier can end up pocketed — feet below a fortification's base while
+// inside its footprint (floating fort underside on a slope, cratered terrain,
+// a roof destroyed overhead), or at the bottom of a steep crater. It is then
+// body-blocked / step-blocked in BOTH directions, and once its move budget
+// drops under the 20 a jump costs, it can neither walk out nor jump: stuck
+// for the rest of the turn (Inaam's report, Iron Valley 2026-11-30).
+// Fix, two parts, both keyed on a "pocketed" test (both directions blocked):
+//  1) Walk-out: if the soldier is already inside a fort footprint, its steps
+//     skip the body-block check (every other rule kept). Entry from outside
+//     is still body-blocked, so walls stay solid.
+//  2) Free escape: while a soldier is pocketed, moving and jumping do not
+//     spend move budget, and a jump is allowed even under 20 budget. The
+//     moment it is out of the pocket, normal budget rules resume.
+(function () {
+  if (typeof move !== 'function' || typeof jump !== 'function' || typeof bodyBlocked !== 'function') return;
+  function pocketed(u) {
+    if (!u || u.dead) return false;
+    var l = bodyBlocked(u.x - 2, u.y) || soldierGround(u.x - 6, u.y) < u.y - 19;
+    var r = bodyBlocked(u.x + 2, u.y) || soldierGround(u.x + 6, u.y) < u.y - 19;
+    return l && r;
+  }
+  var coreMove = move;
+  move = function (dir, dt) {
+    var u = active;
+    if (!dir || !u || u.dead || stage !== 'aim') return coreMove(dir, dt);
+    var wasPocketed = pocketed(u) || !!u.__fl77air;
+    var saved = budget, beforeX = u.x;
+    if (wasPocketed) budget = Math.max(budget, 60);       // lend budget so core rules can run
+    coreMove(dir, dt);
+    if (u.x === beforeX && bodyBlocked(u.x, u.y)) {
+      // Wedged inside a fort footprint: same step, minus the body check.
+      var step = dir * Math.min((u.role === 'Scout' ? 145 : 115) * dt, budget);
+      var nx = Math.max(18, Math.min(W - 18, u.x + step));
+      var gy = soldierGround(nx, u.y);
+      if (!(gy < u.y - 19 && Math.abs(u.vy) < 1)) {
+        budget = Math.max(0, budget - Math.abs(nx - u.x));
+        u.x = nx; u.face = dir; u.walk += dt * 13;
+        if (u.y >= gy - 2 && u.vy >= 0) { u.y = gy; u.vy = 0; }
+      }
+    }
+    if (wasPocketed) {
+      budget = saved;                                     // escape costs nothing
+      u.__fl77air = Math.abs(u.vy) > 1 || pocketed(u);    // stay in escape mode while airborne or still pocketed
+    }
+  };
+  var coreJump = jump;
+  jump = function () {
+    var u = active;
+    if (u && !u.dead && budget < 20 && pocketed(u)) {
+      var saved = budget;
+      budget = 20;
+      coreJump();
+      budget = saved;                                     // pocket escape jump is free
+      if (u.vy < -50) u.__fl77air = true;                 // drifting out is free too (move wrapper)
+      return;
+    }
+    coreJump();
+  };
+  // Version label: this build is 77.0.
+  setInterval(function () {
+    var m = document.getElementById('menu');
+    if (m && m.innerHTML.indexOf('VERSION 76.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 76.0', 'VERSION 77.0');
+  }, 600);
+})();
+
+</script></body></html>
