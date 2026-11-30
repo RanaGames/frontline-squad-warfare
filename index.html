@@ -1,8 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#111b24">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.json"><title>Frontline: Squad Warfare V52 | RanaGames</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111b24"><title>Frontline: Squad Warfare V54 | RanaGames</title><style>
 *{box-sizing:border-box} :root{color-scheme:dark;--ink:#e8edf0;--muted:#a0b1bc;--panel:#17232e;--line:#344652;--gold:#f3c66c;--blue:#62c9e9;--red:#fa8875}body{margin:0;background:#101820;color:var(--ink);font:14px system-ui,-apple-system,sans-serif;min-height:100dvh;display:flex;justify-content:center;overscroll-behavior:none}button{font:inherit;color:inherit;border:1px solid var(--line);background:#202e39;border-radius:9px;padding:10px 13px;cursor:pointer;touch-action:manipulation}button:hover{background:#2d414e}button:active{transform:scale(.97)}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:2px solid var(--gold)}.app{width:min(1200px,100%);padding:12px;display:flex;flex-direction:column;gap:9px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-weight:900;letter-spacing:.16em;font-size:17px}.brand small{display:block;font-size:9px;letter-spacing:.22em;color:var(--muted)}.toolbar{display:flex;gap:6px}.toolbar button{font-size:12px;padding:7px 10px}.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 13px}.team{font-weight:800;font-size:12px;letter-spacing:.12em}.team.red{text-align:right}.meter{height:6px;background:#0b131b;border-radius:6px;overflow:hidden;margin-top:5px}.meter i{display:block;height:100%;transition:width .25s;background:var(--blue)}.red .meter i{background:var(--red);margin-left:auto}.turn{text-align:center;min-width:125px}.turn b{font-size:13px}.turn span{display:block;font-size:11px;color:var(--muted)}.arena{position:relative;isolation:isolate;overflow:hidden;border-radius:13px;border:1px solid #435762;background:#132434;aspect-ratio:1100/620;touch-action:none}canvas{display:block;width:100%;height:100%}.toast{position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:6px 12px;background:#101820c9;border:1px solid #ffffff22;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none}.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#0b151ee8,#10202c90);padding:12px;overflow:auto}.overlay.hidden{display:none}.menu{width:min(540px,100%);max-height:100%;overflow:auto;text-align:left;background:#14212bed;border:1px solid #65778255;border-radius:14px;padding:clamp(12px,3vw,30px);box-shadow:0 20px 80px #0007}.eyebrow{font-size:10px;color:var(--gold);font-weight:800;letter-spacing:.25em}.menu h1{font-size:clamp(24px,5vw,56px);line-height:.95;letter-spacing:-.04em;margin:9px 0}.menu h1 span{display:block;color:var(--gold);font-size:.48em;letter-spacing:.1em;margin-top:7px}.menu p{font-size:12px;color:var(--muted);line-height:1.45;margin:10px 0}.menu h2{margin:8px 0}.choices{display:flex;gap:6px;flex-wrap:wrap}.choices button{flex:1;min-width:90px;text-align:left;font-size:12px}.choices button.sel,.weapon.sel{border-color:var(--gold);background:#51412b;color:#ffe6a8}.field{font-size:10px;color:var(--muted);letter-spacing:.12em;margin:12px 0 5px;font-weight:700}.primary{width:100%;font-weight:900;color:#1b211e;background:var(--gold);border-color:var(--gold);margin-top:12px;letter-spacing:.1em}.primary:hover{background:#ffe4a0}.controls{display:grid;grid-template-columns:1.1fr 1.5fr 1fr;gap:8px}.controlpanel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}.label{font-size:10px;color:var(--muted);letter-spacing:.11em;font-weight:800;display:flex;justify-content:space-between}.keys{display:flex;gap:5px}.keys button{flex:1;font-weight:800;min-height:40px;padding:7px}.weapons{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.weapon{padding:7px 4px;font-size:11px;text-align:center;min-height:42px}.weapon b{display:block;font-size:17px;line-height:1.1}.range{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--gold);min-width:0}.fire{background:#edb65c;color:#191c20;border:0;font-weight:950;letter-spacing:.12em;min-height:42px}.fire:hover{background:#ffd78b}.hint{color:var(--muted);font-size:11px;text-align:center}.sub{font-size:10px;color:var(--muted)}.minibtn{padding:5px 9px;font-size:11px}.hide{display:none!important}@media(max-width:650px){.app{padding:6px;gap:5px}.brand{font-size:13px}.brand small{font-size:8px}.score{padding:6px 8px;gap:6px}.team{font-size:10px}.turn{min-width:95px}.turn b{font-size:11px}.turn span{font-size:10px}.controls{grid-template-columns:1fr 1fr;gap:5px}.controlpanel{padding:6px;gap:4px}.arsenal{grid-column:1/-1;grid-row:1}.arsenal .weapons{grid-template-columns:repeat(4,1fr)}.weapon{min-height:34px;padding:4px;font-size:10px}.weapon b{display:inline;margin-right:3px;font-size:13px}.keys button{min-height:35px}.fire{min-height:35px}.arena{aspect-ratio:1100/650}.menu{padding:11px}.menu p{margin:5px 0;font-size:10px}.field{margin:6px 0 3px}.choices button{padding:6px;font-size:10px}.primary{margin-top:6px;padding:8px}.menu h1{margin:5px 0}.toast{font-size:10px;top:5px}.hint{font-size:10px}}@media(max-height:500px) and (orientation:landscape){.app{max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto auto 1fr;gap:5px;padding:5px}.top,.score{grid-column:1/-1}.arena{height:calc(100dvh - 98px);aspect-ratio:auto}.controls{display:flex;flex-direction:column;gap:4px;overflow:auto;height:calc(100dvh - 98px)}.controlpanel{padding:4px}.hint{display:none}.weapon{min-height:28px}.weapon b{font-size:13px}.keys button,.fire{min-height:28px}.menu{max-height:100%;padding:8px}.menu h1{font-size:24px}.menu p{margin:3px 0}.field{margin:4px 0}.choices button{padding:5px}.primary{margin-top:5px;padding:6px}}
 @media(max-width:650px) and (orientation:portrait){.arena:has(.overlay:not(.hidden)){min-height:330px}.arena:has(.overlay:not(.hidden)) canvas{position:absolute;inset:0}.menu{max-height:100%;overflow:auto}.overlay{padding:8px}.menu .choices button{min-width:75px}}
 
@@ -175,8 +171,23 @@ button.fire{border-radius:11px;letter-spacing:.12em}
 .score .turn{min-width:104px;padding:5px 8px}
 }
 </style>
-<style>/* Muse publish layer: touch protection — no text selection, no callout, no double-tap zoom during play; text fields stay selectable */html{touch-action:manipulation}*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}</style>
-</head><body><main class="app"><header class="top"><div class="brand">FRONTLINE <small>SQUAD WARFARE  /  V52</small></div><div class="toolbar"><button id="sound" aria-label="Toggle sound">Sound: on</button><button id="settings" aria-label="Display settings">⚙</button><button id="pause">Menu</button></div></header><div class="rotate-note">↻ Rotate your device for the full tactical view</div><section class="score"><div class="team">◆ COBALT SQUAD <span id="blueCount">3/3</span><div class="meter"><i id="blueBar" style="width:100%"></i></div></div><div class="turn"><b id="turnLabel">BATTLE READY</b><span id="timer">30 sec</span></div><div class="team red">EMBER SQUAD ◆ <span id="redCount">3/3</span><div class="meter"><i id="redBar" style="width:100%"></i></div></div></section><div class="arena" id="arena"><canvas id="game" width="1100" height="620" aria-label="Turn based squad combat arena"></canvas><div class="battle-intel" id="battleIntel" aria-live="polite"></div><div class="toast" id="toast">Choose a battle to begin</div><div class="overlay" id="overlay"><div class="menu" id="menu"></div></div></div><div class="controls" id="controls"><section class="controlpanel"><div class="label">MOVE <span id="moveLeft">100%</span></div><div class="move-meter"><i id="moveFill"></i></div><div class="keys"><button id="left" aria-label="Move left">◀</button><button id="jump" aria-label="Jump">↑</button><button id="right" aria-label="Move right">▶</button></div><div class="sub">A / D · W to jump</div></section><section class="controlpanel arsenal"><div class="label">ARSENAL <span id="weaponInfo">Precision shot</span></div><div class="weapons"><button class="weapon sel" data-w="rifle"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="M2 9h7l3-3h9v2h10v2H21l-2 3h-4l-1-3h-4L6 14H2z" fill="currentColor"/></svg> Rifle</button><button class="weapon" data-w="grenade"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="M13 4h6v3h-6zM16 4V2h6l2 3" stroke="currentColor" stroke-width="2" fill="none"/><ellipse cx="16" cy="12" rx="6" ry="7" fill="currentColor"/><path d="M11 11h10m-9 4h8" stroke="#1b252c"/></svg> Grenade</button><button class="weapon" data-w="rocket"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="M3 15 7 9l16-6 6 1-3 5-16 6-5 4 1-5z" fill="currentColor"/><path d="m10 11 3 3" stroke="#27343d" stroke-width="2"/></svg> Rocket</button><button class="weapon" data-w="kick"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="m10 2 5 2 4 9 10 1v5H15l-6-8z" fill="currentColor"/><path d="M3 8h5M1 12h7" stroke="currentColor" stroke-width="2"/></svg> Kick</button><button class="weapon" data-w="shotgun"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="M2 11h8l4-4h17v3H19l-2 3h-5l-6 3H2z" fill="currentColor"/><path d="M19 8h12" stroke="#151d23"/></svg> Shotgun</button><button class="weapon" data-w="mortar"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="m9 14 10-12 5 4-10 12zM5 17h21v2H5z" fill="currentColor"/><path d="m13 12 10 5" stroke="currentColor" stroke-width="2"/></svg> Mortar</button><button class="weapon" data-w="medkit"><svg viewBox="0 0 32 21" aria-hidden="true"><rect x="5" y="5" width="22" height="14" rx="2" fill="currentColor"/><path d="M12 5V2h8v3m-4 3v8m-4-4h8" stroke="#202a32" stroke-width="2.4" fill="none"/></svg> Heal</button><button class="weapon" data-w="shield"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="m16 1 11 4-2 9-9 6-9-6-2-9z" fill="currentColor"/><path d="m16 5 7 2-1 6-6 4-6-4-1-6z" fill="#26333c"/></svg> Shield</button></div></section><section class="controlpanel"><div class="label">AIM / ANGLE</div><div class="range"><button id="angleMinus" aria-label="Decrease angle">−</button><input id="angle" type="range" min="-180" max="180" value="-24" aria-label="Aim angle"><output id="angleVal">-24°</output><button id="anglePlus" aria-label="Increase angle">+</button></div><div class="label">SHOT POWER</div><div class="range"><button id="powerMinus" aria-label="Decrease power">−</button><input id="power" type="range" min="20" max="100" value="70" aria-label="Shot power"><output id="powerVal">70%</output><button id="powerPlus" aria-label="Increase power">+</button></div></section><section class="controlpanel firepanel"><button class="fire" id="fire">FIRE</button><button id="skip" class="minibtn">PASS TURN</button></section></div><div class="hint">Tap or drag the battlefield to aim · Space to fire · 1–8 weapons · Landscape tactical view</div></main><script>
+
+
+
+<style id="fl-orient-css">
+/* CLAUDE FORCE-LANDSCAPE (v53): this game has NO portrait layout at all.
+   In a portrait viewport the whole app frame is rotated 90 degrees and sized
+   with the viewport's long side as its width, so menus and battles alike
+   render in their landscape layout, sideways on the held phone — no prompt,
+   no portrait mode. The companion script at the end of the document makes
+   the game's own media queries evaluate against the rotated frame too, so
+   the layout is exactly the one a landscape phone gets. */
+@media (orientation:portrait){
+  html,body{height:100%;overflow:hidden}
+  .app{position:fixed !important;top:0 !important;left:100dvw !important;width:100dvh !important;height:100dvw !important;max-width:none !important;transform:rotate(90deg);transform-origin:top left}
+}
+</style>
+</head><body><main class="app"><header class="top"><div class="brand">FRONTLINE <small>SQUAD WARFARE  /  V54</small></div><div class="toolbar"><button id="sound" aria-label="Toggle sound">Sound: on</button><button id="settings" aria-label="Display settings">⚙</button><button id="pause">Menu</button></div></header><div class="rotate-note">↻ Rotate your device for the full tactical view</div><section class="score"><div class="team">◆ COBALT SQUAD <span id="blueCount">3/3</span><div class="meter"><i id="blueBar" style="width:100%"></i></div></div><div class="turn"><b id="turnLabel">BATTLE READY</b><span id="timer">30 sec</span></div><div class="team red">EMBER SQUAD ◆ <span id="redCount">3/3</span><div class="meter"><i id="redBar" style="width:100%"></i></div></div></section><div class="arena" id="arena"><canvas id="game" width="1100" height="620" aria-label="Turn based squad combat arena"></canvas><div class="battle-intel" id="battleIntel" aria-live="polite"></div><div class="toast" id="toast">Choose a battle to begin</div><div class="overlay" id="overlay"><div class="menu" id="menu"></div></div></div><div class="controls" id="controls"><section class="controlpanel"><div class="label">MOVE <span id="moveLeft">100%</span></div><div class="move-meter"><i id="moveFill"></i></div><div class="keys"><button id="left" aria-label="Move left">◀</button><button id="jump" aria-label="Jump">↑</button><button id="right" aria-label="Move right">▶</button></div><div class="sub">A / D · W to jump</div></section><section class="controlpanel arsenal"><div class="label">ARSENAL <span id="weaponInfo">Precision shot</span></div><div class="weapons"><button class="weapon sel" data-w="rifle"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="M2 9h7l3-3h9v2h10v2H21l-2 3h-4l-1-3h-4L6 14H2z" fill="currentColor"/></svg> Rifle</button><button class="weapon" data-w="grenade"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="M13 4h6v3h-6zM16 4V2h6l2 3" stroke="currentColor" stroke-width="2" fill="none"/><ellipse cx="16" cy="12" rx="6" ry="7" fill="currentColor"/><path d="M11 11h10m-9 4h8" stroke="#1b252c"/></svg> Grenade</button><button class="weapon" data-w="rocket"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="M3 15 7 9l16-6 6 1-3 5-16 6-5 4 1-5z" fill="currentColor"/><path d="m10 11 3 3" stroke="#27343d" stroke-width="2"/></svg> Rocket</button><button class="weapon" data-w="kick"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="m10 2 5 2 4 9 10 1v5H15l-6-8z" fill="currentColor"/><path d="M3 8h5M1 12h7" stroke="currentColor" stroke-width="2"/></svg> Kick</button><button class="weapon" data-w="shotgun"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="M2 11h8l4-4h17v3H19l-2 3h-5l-6 3H2z" fill="currentColor"/><path d="M19 8h12" stroke="#151d23"/></svg> Shotgun</button><button class="weapon" data-w="mortar"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="m9 14 10-12 5 4-10 12zM5 17h21v2H5z" fill="currentColor"/><path d="m13 12 10 5" stroke="currentColor" stroke-width="2"/></svg> Mortar</button><button class="weapon" data-w="medkit"><svg viewBox="0 0 32 21" aria-hidden="true"><rect x="5" y="5" width="22" height="14" rx="2" fill="currentColor"/><path d="M12 5V2h8v3m-4 3v8m-4-4h8" stroke="#202a32" stroke-width="2.4" fill="none"/></svg> Heal</button><button class="weapon" data-w="shield"><svg viewBox="0 0 32 21" aria-hidden="true"><path d="m16 1 11 4-2 9-9 6-9-6-2-9z" fill="currentColor"/><path d="m16 5 7 2-1 6-6 4-6-4-1-6z" fill="#26333c"/></svg> Shield</button></div></section><section class="controlpanel"><div class="label">AIM / ANGLE</div><div class="range"><button id="angleMinus" aria-label="Decrease angle">−</button><input id="angle" type="range" min="-180" max="180" value="-24" aria-label="Aim angle"><output id="angleVal">-24°</output><button id="anglePlus" aria-label="Increase angle">+</button></div><div class="label">SHOT POWER</div><div class="range"><button id="powerMinus" aria-label="Decrease power">−</button><input id="power" type="range" min="20" max="100" value="70" aria-label="Shot power"><output id="powerVal">70%</output><button id="powerPlus" aria-label="Increase power">+</button></div></section><section class="controlpanel firepanel"><button class="fire" id="fire">FIRE</button><button id="skip" class="minibtn">PASS TURN</button></section></div><div class="hint">Tap or drag the battlefield to aim · Space to fire · 1–8 weapons · Landscape tactical view</div></main><script>
 'use strict';
 const $=id=>document.getElementById(id),c=$('game'),ctx=c.getContext('2d'),W=1100,H=620,G=450,teams=['COBALT','EMBER'],colors=['#62d9ff','#ff8c6d'],weaponData={rifle:{name:'Rifle',desc:'Precision • 36 damage',speed:1050,damage:36},grenade:{name:'Grenade',desc:'Bounces • timed blast',speed:560,damage:57,radius:78},rocket:{name:'Rocket',desc:'Impact blast • 62 damage',speed:650,damage:62,radius:87},kick:{name:'Kick',desc:'Close-range knockback',damage:30},shotgun:{name:'Shotgun',desc:'Wide spread • 5 pellets',speed:850,damage:13},mortar:{name:'Mortar',desc:'High arc • limited ammo',speed:720,damage:80,radius:105},medkit:{name:'Medkit',desc:'Restore 35 HP • ends turn'},shield:{name:'Shield',desc:'Absorb 50% of next hit • ends turn'}};
 let terrain=[],units=[],particles=[],projectiles=[],texts=[],map=0,mode='ai',difficulty='normal',stage='menu',turn=0,active=null,indices=[-1,-1],round=1,weapon='rifle',angle=-24,power=70,budget=180,clock=30,wait=0,aiTimer=0,aiPlan=null,shake=0,muted=false,ac=null,last=performance.now(),keys={},hold=0,pausedFrom='',winner=null,seed=1,aimPointer=null,elapsed=0,stats={shots:0,hits:0},wind=0;
@@ -197,7 +208,7 @@ for(const x0 of [100,195,290,810,905,1000])for(let i=x0-18;i<=x0+18;i++)terrain[
 function makeUnits(){units=[];let ns=sizes();for(let t=0;t<2;t++)for(let i=0;i<ns[t];i++){let x=t===0?100+i*(ns[t]>3?65:95):1000-i*(ns[t]>3?65:95);if(mode==='challenge'&&t===1)x=drills[drill].x[i];let hp=mode==='challenge'&&t===1?drills[drill].hp:100;units.push({id:t*Math.max(3,ns[0])+i,t,i,name:mode==='challenge'&&t===1?'TARGET '+(i+1):((t===0?profile.names:['ASH','ROOK','FLINT'])[i]||'UNIT '+(i+1)),x,y:ground(x),vx:0,vy:0,hp,maxhp:hp,shield:false,face:t===0?1:-1,walk:0,hit:0,dead:false})}}
 function recordEvent(s){battleLog.unshift(s);battleLog=battleLog.slice(0,4)}
 function shotPreview(){if(!active||!human()||!['rifle','grenade','rocket','mortar','shotgun'].includes(weapon))return null;let key=[weapon,angle,power,wind,active.x,active.y,...units.map(u=>[u.x,u.y,u.dead].join(':')),fortRevision].join('|');if(!previewCache||previewCache.key!==key)previewCache={key,q:trajectory(active,weapon,angle,power,true)};return previewCache.q}
-function notify(s){$('toast').textContent=s}function menu(){resetVisuals();stage='menu';active=null;projectiles=[];particles=[];texts=[];corpses=[];rings=[];generate(map);makeUnits();notify('Choose a battle to begin');$('overlay').classList.remove('hidden');$('menu').innerHTML=`<div class="eyebrow">RANAGAMES ORIGINAL · VERSION 52.0 · COMMAND HQ</div><h1>FRONTLINE<span>SQUAD WARFARE</span></h1><div class="profilebar"><span>LV ${1+Math.floor(profile.xp/100)}</span><span>${esc(profile.name)}</span><span>${rank()} · ${profile.rating} RP</span><span>${profile.wins} W / ${profile.losses} L</span></div><div class="field">SELECT OPERATION</div><div class="choices">${[['ai','SKIRMISH'],['local','LOCAL 2P'],['campaign','CAMPAIGN'],['ranked','AI RANKED'],['challenge','CHALLENGES'],['online','ONLINE']].map(([v,n])=>`<button data-mode="${v}" class="${mode===v?'sel':''}">${n}</button>`).join('')}</div>${mode==='campaign'?`<div class="field">OPERATIONS · ${profile.cleared}/${missions.length} COMPLETE</div><div class="choices">${missions.map((m,i)=>`<button data-mission="${i}" ${i>profile.cleared?'disabled':''} class="${mission===i?'sel':''}">${i+1}. ${m.name}</button>`).join('')}</div><p class="missiontext">${missions[mission].text}</p>`:mode==='challenge'?`<div class="field">MARKSMANSHIP & FIELD TRIALS</div><div class="choices">${drills.map((d,i)=>`<button data-drill="${i}" class="${drill===i?'sel':''}">${d.name}${profile.drillBest?.[i]?' · '+(profile.drillBest[i].medal||medalFor(profile.drillBest[i].turns,d.turns)):''}</button>`).join('')}</div><p class="missiontext">${drills[drill].desc}</p><p class="mini">Best: ${profile.drillBest?.[drill]?profile.drillBest[drill].turns+' turns · '+profile.drillBest[drill].seconds+'s':'Not completed'}</p>`:mode==='online'?'<p>Play private online matches directly with a friend. Create or join a room using an eight-character code. No server installation required.</p>':`<div class="field">BATTLEFIELD</div><div class="choices">${MAPS.map((n,i)=>`<button data-map="${i}" class="${map===i?'sel':''}" ${i===5&&!custom?'disabled':''}>${n}</button>`).join('')}</div><p class="mini">${map===6?'Raised earth berms interrupt direct fire. Lob explosives over cover.':map===7?'High ridges and uneven ground reward careful positioning.':'Destroy terrain, reposition and eliminate the enemy squad.'}</p><div class="field">AI DIFFICULTY</div><div class="choices">${[['easy','ROOKIE'],['normal','VETERAN'],['hard','ELITE']].map(([v,n])=>`<button data-diff="${v}" class="${difficulty===v?'sel':''}">${n}</button>`).join('')}</div>${['ai','local'].includes(mode)?`<div class="field">CUSTOM SQUADS & RULESET</div><div class="choices"><select id="size0" aria-label="Cobalt squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[0]===n?'selected':''} value="${n}">Cobalt ${n}</option>`).join('')}</select><select id="size1" aria-label="Ember squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[1]===n?'selected':''} value="${n}">Ember ${n}</option>`).join('')}</select><button id="classicToggle" class="${classicChoice?'sel':''}">${classicChoice?'CLASSIC: ON':'FULL ARSENAL'}</button></div>`:''}` }<button class="primary deploy" id="start">${mode==='online'?'ONLINE LOBBY':'DEPLOY SQUAD'}</button><div class="choices" style="margin-top:7px"><button id="customize">SQUAD & PROFILE</button><button id="editor">MAP CREATOR</button><button id="records">RECORDS</button></div>`;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;if(mode==='challenge')map=drills[drill].map;menu()});document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{generate(+b.dataset.map);makeUnits();menu()});document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{difficulty=b.dataset.diff;menu()});document.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{mission=+b.dataset.mission;menu()});document.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>{drill=+b.dataset.drill;map=drills[drill].map;menu()});for(let i=0;i<2;i++){let e=$('size'+i);if(e)e.onchange=()=>{squadChoice[i]=+e.value;menu()}}if($('classicToggle'))$('classicToggle').onclick=()=>{classicChoice=!classicChoice;menu()};$('start').onclick=mode==='online'?lobby:start;$('customize').onclick=customize;$('editor').onclick=editor;$('records').onclick=records;ui()}
+function notify(s){$('toast').textContent=s}function menu(){resetVisuals();stage='menu';active=null;projectiles=[];particles=[];texts=[];corpses=[];rings=[];generate(map);makeUnits();notify('Choose a battle to begin');$('overlay').classList.remove('hidden');$('menu').innerHTML=`<div class="eyebrow">RANAGAMES ORIGINAL · VERSION 54.0 · COMMAND HQ</div><h1>FRONTLINE<span>SQUAD WARFARE</span></h1><div class="profilebar"><span>LV ${1+Math.floor(profile.xp/100)}</span><span>${esc(profile.name)}</span><span>${rank()} · ${profile.rating} RP</span><span>${profile.wins} W / ${profile.losses} L</span></div><div class="field">SELECT OPERATION</div><div class="choices">${[['ai','SKIRMISH'],['local','LOCAL 2P'],['campaign','CAMPAIGN'],['ranked','AI RANKED'],['challenge','CHALLENGES'],['online','ONLINE']].map(([v,n])=>`<button data-mode="${v}" class="${mode===v?'sel':''}">${n}</button>`).join('')}</div>${mode==='campaign'?`<div class="field">OPERATIONS · ${profile.cleared}/${missions.length} COMPLETE</div><div class="choices">${missions.map((m,i)=>`<button data-mission="${i}" ${i>profile.cleared?'disabled':''} class="${mission===i?'sel':''}">${i+1}. ${m.name}</button>`).join('')}</div><p class="missiontext">${missions[mission].text}</p>`:mode==='challenge'?`<div class="field">MARKSMANSHIP & FIELD TRIALS</div><div class="choices">${drills.map((d,i)=>`<button data-drill="${i}" class="${drill===i?'sel':''}">${d.name}${profile.drillBest?.[i]?' · '+(profile.drillBest[i].medal||medalFor(profile.drillBest[i].turns,d.turns)):''}</button>`).join('')}</div><p class="missiontext">${drills[drill].desc}</p><p class="mini">Best: ${profile.drillBest?.[drill]?profile.drillBest[drill].turns+' turns · '+profile.drillBest[drill].seconds+'s':'Not completed'}</p>`:mode==='online'?'<p>Play private online matches directly with a friend. Create or join a room using an eight-character code. No server installation required.</p>':`<div class="field">BATTLEFIELD</div><div class="choices">${MAPS.map((n,i)=>`<button data-map="${i}" class="${map===i?'sel':''}" ${i===5&&!custom?'disabled':''}>${n}</button>`).join('')}</div><p class="mini">${map===6?'Raised earth berms interrupt direct fire. Lob explosives over cover.':map===7?'High ridges and uneven ground reward careful positioning.':'Destroy terrain, reposition and eliminate the enemy squad.'}</p><div class="field">AI DIFFICULTY</div><div class="choices">${[['easy','ROOKIE'],['normal','VETERAN'],['hard','ELITE']].map(([v,n])=>`<button data-diff="${v}" class="${difficulty===v?'sel':''}">${n}</button>`).join('')}</div>${['ai','local'].includes(mode)?`<div class="field">CUSTOM SQUADS & RULESET</div><div class="choices"><select id="size0" aria-label="Cobalt squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[0]===n?'selected':''} value="${n}">Cobalt ${n}</option>`).join('')}</select><select id="size1" aria-label="Ember squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[1]===n?'selected':''} value="${n}">Ember ${n}</option>`).join('')}</select><button id="classicToggle" class="${classicChoice?'sel':''}">${classicChoice?'CLASSIC: ON':'FULL ARSENAL'}</button></div>`:''}` }<button class="primary deploy" id="start">${mode==='online'?'ONLINE LOBBY':'DEPLOY SQUAD'}</button><div class="choices" style="margin-top:7px"><button id="customize">SQUAD & PROFILE</button><button id="editor">MAP CREATOR</button><button id="records">RECORDS</button></div>`;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;if(mode==='challenge')map=drills[drill].map;menu()});document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{generate(+b.dataset.map);makeUnits();menu()});document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{difficulty=b.dataset.diff;menu()});document.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{mission=+b.dataset.mission;menu()});document.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>{drill=+b.dataset.drill;map=drills[drill].map;menu()});for(let i=0;i<2;i++){let e=$('size'+i);if(e)e.onchange=()=>{squadChoice[i]=+e.value;menu()}}if($('classicToggle'))$('classicToggle').onclick=()=>{classicChoice=!classicChoice;menu()};$('start').onclick=mode==='online'?lobby:start;$('customize').onclick=customize;$('editor').onclick=editor;$('records').onclick=records;ui()}
 function customize(){$('menu').innerHTML=`<div class="eyebrow">PERSONNEL</div><h2>Squad customization</h2><div class="field">COMMANDER NAME</div><input id="pname" maxlength="18" value="${esc(profile.name)}"><div class="field">SOLDIER CALLSIGNS</div><div class="choices">${profile.names.map((n,i)=>`<input id="nm${i}" maxlength="10" value="${esc(n)}" style="width:29%">`).join('')}</div><div class="field">UNIFORM</div><select id="skin">${['classic','forest','arctic','desert','midnight'].map((n,i)=>`<option ${profile.skin===n?'selected':''} ${i>0&&profile.xp<i*100?'disabled':''} value="${n}">${n.toUpperCase()}${i?' · '+i*100+' XP':''}</option>`).join('')}</select><div class="field">HEADGEAR · COSMETIC</div><select id="helmet">${['standard','recon','heavy','officer'].map((n,i)=>`<option value="${n}" ${(profile.helmet||'standard')===n?'selected':''} ${profile.xp<i*150?'disabled':''}>${n.toUpperCase()}${i?' · '+i*150+' XP':''}</option>`).join('')}</select><button class="primary" id="saveprofile">SAVE SQUAD</button><button class="secondary" id="back">BACK</button>`;$('saveprofile').onclick=()=>{profile.name=$('pname').value.trim()||'COMMANDER';profile.names=[0,1,2].map(i=>$('nm'+i).value.trim()||'UNIT '+(i+1));profile.skin=$('skin').value;profile.helmet=$('helmet').value;save('profile',profile);makeUnits();menu()};$('back').onclick=menu}
 function records(){$('menu').innerHTML=`<div class="eyebrow">SERVICE RECORD</div><h2>${rank()} · ${profile.rating} RP</h2><p>AI ranked rating is local to this device. Direct rooms are unranked. Hosted ranked is a separate service.</p><p>${profile.xp} XP · ${profile.wins} wins · ${profile.losses} losses · ${profile.cleared}/${missions.length} campaign missions</p><p>Service: ${profile.service?.kills||0} eliminations · ${profile.service?.headshots||0} headshot hits · ${profile.service?.shots?Math.round(100*profile.service.accurate/profile.service.shots):0}% attack accuracy</p><p>Qualifications: ${Object.keys(profile.drillBest||{}).length}/${drills.length}</p>${profile.history.slice(0,8).map(h=>`<p>${esc(h.mode)} · ${esc(h.result)} · ${h.rounds} rounds</p>`).join('')||'<p>No completed battles yet.</p>'}<button class="primary" id="back">BACK</button>`;$('back').onclick=menu}
 function editor(){let draft=custom?custom.slice():Array.from({length:W},(_,x)=>430+30*Math.sin(x/90));$('menu').innerHTML='<div class="eyebrow">FIELD ENGINEER</div><h2>Map creator</h2><p>Drag to shape terrain. Spawn platforms are leveled automatically.</p><div class="editor"><canvas id="editCanvas" width="550" height="310"></canvas></div><div class="choices"><button id="flat">FLAT</button><button id="hills">HILLS</button><button id="exportMap">EXPORT</button><button id="importMap">IMPORT</button></div><input id="mapFile" type="file" accept=".json" hidden><button class="primary" id="savemap">SAVE BATTLEFIELD</button><button class="secondary" id="back">BACK</button>';let ec=$('editCanvas'),e=ec.getContext('2d'),down=false;function draw(){e.fillStyle='#354f64';e.fillRect(0,0,550,310);e.fillStyle='#7e986e';e.beginPath();e.moveTo(0,310);for(let x=0;x<W;x+=2)e.lineTo(x/2,draft[x]/2);e.lineTo(550,310);e.fill();for(let x of [100,195,290,810,905,1000]){e.fillStyle=x<500?'#62d9ff':'#ff8c6d';e.fillRect(x/2-3,draft[x]/2-12,6,12)}}function paint(ev){let r=ec.getBoundingClientRect(),x=clamp(Math.round((ev.clientX-r.left)/r.width*W),0,W-1),y=clamp((ev.clientY-r.top)/r.height*H,220,535);for(let i=Math.max(0,x-35);i<Math.min(W,x+36);i++){let f=1-Math.abs(i-x)/36;draft[i]=draft[i]*(1-f)+y*f}draw()}ec.onpointerdown=ev=>{down=true;ec.setPointerCapture(ev.pointerId);paint(ev)};ec.onpointermove=ev=>{if(down)paint(ev)};ec.onpointerup=ec.onpointercancel=()=>down=false;$('flat').onclick=()=>{draft.fill(430);draw()};$('hills').onclick=()=>{draft=draft.map((_,x)=>430+55*Math.sin(x/95));draw()};$('exportMap').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draft)],{type:'application/json'}));a.download='frontline-map.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importMap').onclick=()=>$('mapFile').click();$('mapFile').onchange=async ev=>{try{let a=JSON.parse(await ev.target.files[0].text());if(!Array.isArray(a)||a.length!==W||a.some(x=>!Number.isFinite(x)))throw Error();draft=a.map(x=>clamp(x,220,535));draw()}catch{notify('Invalid map file')}};$('savemap').onclick=()=>{custom=draft.slice();save('map',custom);generate(5);makeUnits();menu()};$('back').onclick=menu;draw()}
@@ -290,15 +301,78 @@ function drawBattleFX(){if(!visualOptions.effects||visualOptions.low)return;ctx.
 function screenFinish(){if(!visualOptions.effects||visualOptions.low)return;ctx.save();let snow=map===2||map===9,rain=map===3||map===10,dust=map===1||map===8;if(snow||rain||dust){if(!weatherCache.has(map)){let r=visualRng(683+map);weatherCache.set(map,Array.from({length:65},()=>({x:r()*W,y:r()*H,s:.6+r()*1.4})))}for(let p of weatherCache.get(map)){let x=((p.x+artTime*(rain?-55:18)*p.s)%W+W)%W,y=(p.y+artTime*(rain?240:snow?23:7)*p.s)%H;ctx.strokeStyle=rain?'#a7c6d148':snow?'#e8f3f2a0':'#d9b98735';ctx.lineWidth=p.s;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(rain?-4:p.s),y+(rain?13:p.s));ctx.stroke()}}let g=ctx.createRadialGradient(W*.5,H*.48,Math.min(W,H)*.25,W*.5,H*.5,W*.63);g.addColorStop(0,'#05090b00');g.addColorStop(1,'#05090b3e');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()}
 
 // V26: private WebRTC rooms, no locally hosted server.
-let peerLoad=null;
-function loadPeer(){if(window.Peer)return Promise.resolve(window.Peer);if(peerLoad)return peerLoad;peerLoad=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';script.async=true;let timer=setTimeout(()=>{script.remove();reject(Error('Connection library timed out. Check your internet and retry.'))},15000);script.onload=()=>{clearTimeout(timer);window.Peer?resolve(window.Peer):reject(Error('WebRTC library unavailable'))};script.onerror=()=>{clearTimeout(timer);script.remove();reject(Error('Could not load online service. Check your internet and retry.'))};document.head.append(script)}).catch(e=>{peerLoad=null;throw e});return peerLoad}
+/* CLAUDE TRANSPORT (v53): online play rides our own relay on the Kings & Dice server
+   (wss://kings-and-dice-server.onrender.com/frontline) instead of the PeerJS cloud and its
+   CDN library. The classes below mimic exactly the slice of the PeerJS API this game uses —
+   Peer(id?), peer.on('open'|'connection'|'error'|'disconnected'), peer.connect(id,{metadata}),
+   conn.on('open'|'data'|'close'|'error'), conn.send/close/open/metadata — so nothing else in
+   the netcode changes: room codes, the v40 state-snapshot protocol and the ranked flow all
+   ride the relay verbatim. window.FL_RELAY_URL overrides the endpoint (local testing). */
+const FL_RELAY = window.FL_RELAY_URL || 'wss://kings-and-dice-server.onrender.com/frontline';
+class FlConn {
+  constructor(peer, metadata) { this.peer = peer; this.metadata = metadata || {}; this.open = false; this._h = {}; this._queue = []; this._closed = false; }
+  on(ev, fn) { (this._h[ev] = this._h[ev] || []).push(fn); return this; }
+  _emit(ev, arg) { (this._h[ev] || []).slice().forEach(f => { try { f(arg); } catch (e) {} }); }
+  send(obj) {
+    if (this.open && this.peer._ws && this.peer._ws.readyState === 1) { try { this.peer._ws.send(JSON.stringify(obj)); } catch (e) {} }
+    else if (!this._closed) this._queue.push(obj);
+  }
+  _flush() { if (!this.open) return; const q = this._queue.splice(0); for (const o of q) this.send(o); }
+  close() { if (this._closed) return; this._closed = true; this.open = false; try { this.peer._ws && this.peer._ws.close(); } catch (e) {} this._emit('close'); }
+}
+class FlPeer {
+  constructor(id) {
+    this.id = id || null; this._h = {}; this._ws = null; this._conn = null; this._destroyed = false; this._pairedOnce = false;
+    if (id) this._open('host', id, null);
+    else setTimeout(() => { if (!this._destroyed) this._emit('open', this.id); }, 0);
+  }
+  on(ev, fn) { (this._h[ev] = this._h[ev] || []).push(fn); return this; }
+  _emit(ev, arg) { (this._h[ev] || []).slice().forEach(f => { try { f(arg); } catch (e) {} }); }
+  connect(remoteId, opts) { const conn = new FlConn(this, (opts && opts.metadata) || {}); this._conn = conn; this._open('join', remoteId, conn); return conn; }
+  _open(role, room, conn) {
+    let ws;
+    try { ws = new WebSocket(FL_RELAY + '?room=' + encodeURIComponent(room) + '&role=' + role); }
+    catch (e) { this._emit('error', { type: 'network', message: String((e && e.message) || e) }); return; }
+    this._ws = ws;
+    ws.onmessage = ev => {
+      let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (msg && msg.type === 'frontline:welcome') {
+        if (role === 'host') this._emit('open', this.id);
+        if (msg.paired) this._paired(conn);
+        return;
+      }
+      if (msg && msg.type === 'frontline:paired') {
+        if (role === 'host') { const c = new FlConn(this, { game: 'frontline30' }); this._conn = c; this._emit('connection', c); this._paired(c); }
+        else this._paired(conn);
+        return;
+      }
+      if (msg && msg.type === 'frontline:error') {
+        const type = msg.code === 'ROOM_TAKEN' ? 'unavailable-id' : (msg.code === 'ROOM_NOT_FOUND' || msg.code === 'ROOM_FULL') ? 'peer-unavailable' : 'network';
+        this._emit('error', { type, message: msg.message || msg.code });
+        return;
+      }
+      if (msg && msg.type === 'frontline:peer-left') { const c = this._conn; if (c && c.open) { c.open = false; c._emit('close'); } return; }
+      const c = this._conn; if (c) c._emit('data', msg);
+    };
+    ws.onclose = () => {
+      if (this._destroyed) return;
+      const c = this._conn;
+      if (c && c.open) { c.open = false; c._emit('close'); }
+      else if (!this._pairedOnce) this._emit('disconnected');
+    };
+    ws.onerror = () => { /* the close event follows and drives the failure path */ };
+  }
+  _paired(conn) { this._pairedOnce = true; const c = conn || this._conn; if (c && !c.open) { c.open = true; c._emit('open'); c._flush(); } }
+  destroy() { this._destroyed = true; try { this._ws && this._ws.close(); } catch (e) {} }
+}
+function loadPeer() { return Promise.resolve(FlPeer); }
 const roomAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function makeRoomCode(){return Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>roomAlphabet[v%roomAlphabet.length]).join('')}
 function roomId(code){return 'ranagames-frontline-v45-'+code.toLowerCase()}
 function roomStatus(s){if($('netStatus'))$('netStatus').textContent=s}
 function leaveNet(){if(net?.ranked&&!net.finished){rankRequest('leave',{match:net.match}).catch(()=>{});}let n=net;net=null;netBusy=false;if(!n)return;clearTimeout(n.timeout);try{n.conn?.close()}catch{}try{n.peer?.destroy()}catch{}}
 function roomFail(n,msg){if(net!==n)return;netNotice=msg;leaveNet();hold=0;keys={};lobby()}
-function lobby(){mode='online';stage='menu';$('overlay').classList.remove('hidden');$('menu').innerHTML=`<div class="eyebrow">DIRECT MULTIPLAYER · PRIVATE & COMPETITIVE</div><h2>Play with a friend</h2><p>No server setup. Host a private room and share its code, or join a friend's room. Both players need internet access and the same game version.</p><div class="field">MATCH RULES</div><select id="roomRules" aria-label="Match rules"><option value="casual">Casual · custom battlefield</option><option value="competitive">Competitive · standardized 3v3</option></select><p class="mini">Competitive rooms use a fixed battlefield and equal equipment. Unranked; results are not server verified.</p><div class="field">HOST BATTLEFIELD</div><select id="roomMap" aria-label="Host battlefield">${MAPS.map((name,i)=>i===5?'':`<option value="${i}" ${map===i?'selected':''}>${name}</option>`).join('')}</select><button class="primary" id="hostRoom">CREATE ROOM</button><div class="field">JOIN A FRIEND</div><div class="choices"><input id="roomCode" maxlength="8" placeholder="8-character code" aria-label="Room code" autocapitalize="characters" autocomplete="off" spellcheck="false" style="flex:2;text-transform:uppercase"><button id="joinRoom">JOIN ROOM</button></div><p id="netStatus" role="status" aria-live="polite">${esc(netNotice||'Ready to connect.')}</p><div id="shareRoom" class="hide"><div class="field">YOUR ROOM CODE</div><input id="shareCode" readonly aria-label="Your room code" style="width:100%;font-size:24px;letter-spacing:.2em;text-align:center;font-weight:900"><button id="copyRoom" class="secondary">COPY ROOM CODE</button></div><button class="secondary" id="back">BACK</button>`;$('back').onclick=()=>{leaveNet();netNotice='';menu()};$('roomRules').onchange=()=>{$('roomMap').disabled=$('roomRules').value==='competitive'};$('hostRoom').onclick=()=>connectRoom('host');$('joinRoom').onclick=()=>connectRoom('join',$('roomCode').value);$('roomCode').onkeydown=e=>{if(e.key==='Enter')$('joinRoom').click()};$('copyRoom').onclick=async()=>{let e=$('shareCode');try{await navigator.clipboard.writeText(e.value);roomStatus('Code copied. Waiting for opponent…')}catch{e.focus();e.select();roomStatus('Select and copy this code to send to your friend.')}};ui()}
+function lobby(){mode='online';stage='menu';$('overlay').classList.remove('hidden');$('menu').innerHTML=`<div class="eyebrow">DIRECT MULTIPLAYER · PRIVATE & COMPETITIVE</div><h2>Play with a friend</h2><p>Runs on the RanaGames server. Host a private room and share its code, or join a friend's room. Both players need internet access and the same game version.</p><div class="field">MATCH RULES</div><select id="roomRules" aria-label="Match rules"><option value="casual">Casual · custom battlefield</option><option value="competitive">Competitive · standardized 3v3</option></select><p class="mini">Competitive rooms use a fixed battlefield and equal equipment. Unranked; results are not server verified.</p><div class="field">HOST BATTLEFIELD</div><select id="roomMap" aria-label="Host battlefield">${MAPS.map((name,i)=>i===5?'':`<option value="${i}" ${map===i?'selected':''}>${name}</option>`).join('')}</select><button class="primary" id="hostRoom">CREATE ROOM</button><div class="field">JOIN A FRIEND</div><div class="choices"><input id="roomCode" maxlength="8" placeholder="8-character code" aria-label="Room code" autocapitalize="characters" autocomplete="off" spellcheck="false" style="flex:2;text-transform:uppercase"><button id="joinRoom">JOIN ROOM</button></div><p id="netStatus" role="status" aria-live="polite">${esc(netNotice||'Ready to connect.')}</p><div id="shareRoom" class="hide"><div class="field">YOUR ROOM CODE</div><input id="shareCode" readonly aria-label="Your room code" style="width:100%;font-size:24px;letter-spacing:.2em;text-align:center;font-weight:900"><button id="copyRoom" class="secondary">COPY ROOM CODE</button></div><button class="secondary" id="back">BACK</button>`;$('back').onclick=()=>{leaveNet();netNotice='';menu()};$('roomRules').onchange=()=>{$('roomMap').disabled=$('roomRules').value==='competitive'};$('hostRoom').onclick=()=>connectRoom('host');$('joinRoom').onclick=()=>connectRoom('join',$('roomCode').value);$('roomCode').onkeydown=e=>{if(e.key==='Enter')$('joinRoom').click()};$('copyRoom').onclick=async()=>{let e=$('shareCode');try{await navigator.clipboard.writeText(e.value);roomStatus('Code copied. Waiting for opponent…')}catch{e.focus();e.select();roomStatus('Select and copy this code to send to your friend.')}};ui()}
 function connectButtons(disabled){for(let id of ['hostRoom','joinRoom','roomMap','roomCode'])if($(id))$(id).disabled=disabled}
 async function connectRoom(action,code){if(net||netBusy)return;let hosting=action==='host';code=hosting?makeRoomCode():String(code||'').trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{8}$/.test(code)){roomStatus('Enter a valid 8-character room code.');return}let n={room:code,seat:hosting?0:1,owner:0,started:false,finished:false,handoff:false,conn:null,peer:null,map:+$('roomMap').value||0,competitive:hosting&&$('roomRules').value==='competitive'};net=n;netBusy=true;connectButtons(true);roomStatus('Connecting to online service…');n.timeout=setTimeout(()=>roomFail(n,'Connection timed out. Check the room code and internet connection, then retry.'),30000);try{let Peer=await loadPeer();if(net!==n)return;let peer=new Peer(hosting?roomId(code):undefined,{secure:true,debug:0});n.peer=peer;peer.on('open',()=>{if(net!==n)return;if(hosting){clearTimeout(n.timeout);$('shareCode').value=code;$('shareRoom').classList.remove('hide');roomStatus('Room open. Share the code with your friend.')}else{roomStatus('Joining room '+code+'…');bindRoom(n,peer.connect(roomId(code),{reliable:true,serialization:'binary',metadata:{game:'frontline30'}}))}});peer.on('connection',conn=>{if(net!==n||!hosting||n.conn||conn.metadata?.game!=='frontline30'){conn.close();return}bindRoom(n,conn)});peer.on('error',e=>{if(net!==n)return;if(n.started&&n.conn?.open&&e.type==='network')return;roomFail(n,e.type==='peer-unavailable'?'Room not found. Check the code and ask the host to stay in the lobby.':e.type==='unavailable-id'?'Room code collision. Create another room.':'Online connection failed: '+(e.type||e.message||'unknown error'))});peer.on('disconnected',()=>{if(net===n&&!n.conn?.open)roomFail(n,'Lost contact with the online service. Please retry.')})}catch(e){roomFail(n,e.message)}}
 function bindRoom(n,conn){n.conn=conn;conn.on('open',()=>{if(net!==n)return;clearTimeout(n.timeout);netBusy=false;if(n.seat===0){roomStatus('Opponent connected. Deploying…');mode='online';map=n.competitive?8:n.map;n.started=true;n.owner=0;start();onlineTick()}else roomStatus('Connected. Waiting for deployment…')});conn.on('data',msg=>{if(net!==n||!msg||msg.v!==40||msg.type!=='state'||n.finished||n.owner===n.seat)return;let v=msg.state;if(!v||!Array.isArray(v.terrain)||v.terrain.length!==W||!Array.isArray(v.units)||v.units.length!==6||!['aim','resolve','end'].includes(v.stage)||![0,1].includes(v.turn)||!WLIST.includes(v.weapon)||!Number.isInteger(v.map)||v.map<0||v.map>=MAPS.length||!Array.isArray(v.projectiles)||!Array.isArray(v.ammo))return;let next=msg.handoff&&v.stage!=='end'&&v.turn===n.seat?n.seat:1-n.seat;n.started=true;n.owner=next;n.handoff=false;applySnapshot(v);if(v.stage==='end')n.finished=true});conn.on('close',()=>{if(net===n&&!n.finished)roomFail(n,'Opponent left or lost connection. Create or join another room.')});conn.on('error',e=>roomFail(n,'Connection interrupted. Rejoin a room to play again.'))}
@@ -390,14 +464,14 @@ function hqIcon(k){return `<svg viewBox="0 0 24 24" aria-hidden="true">${hqIcons
 function hqAction(id,icon,title,desc,featured=false){return `<button id="${id}" class="hq-action ${featured?'featured':''}"><span class="hq-ico">${hqIcon(icon)}</span><span class="hq-buttontext"><strong>${title}</strong><small>${desc}</small></span><span class="hq-arrow" aria-hidden="true">›</span></button>`}
 function hqTool(id,icon,title){return `<button id="${id}" class="hq-tool">${hqIcon(icon)}${title}</button>`}
 function hqTop(){return `<div class="hq-top"><div class="hq-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2L37 8v17L20 38 3 25V8z" fill="#161e24" stroke="#d8b16b" stroke-width="1.5"/><path d="m10 14 10 6 10-6v5l-10 6-10-6zm5 13 5 3 5-3" fill="#e7c27d"/></svg><div>RANAGAMES<small>FIELD HEADQUARTERS</small></div></div><div class="hq-profile"><span class="hq-level">LV ${1+Math.floor(profile.xp/100)}</span><div><strong>${esc(profile.name)}</strong><small>${profile.xp} XP · ${profile.wins} victories</small></div><button class="hq-settings" id="hqSettings" aria-label="Settings">⚙</button></div></div>`}
-function hqFooter(){return `<div class="hq-footer">${hqTool('hqSquad','squad','SQUAD')}${hqTool('hqRecords','records','RECORDS')}${hqTool('hqEditor','map','MAP CREATOR')}${hqTool('hqMedals','medals','MEDALS')}<span class="hq-version">V52.0 / COMMAND HQ</span></div>`}
+function hqFooter(){return `<div class="hq-footer">${hqTool('hqSquad','squad','SQUAD')}${hqTool('hqRecords','records','RECORDS')}${hqTool('hqEditor','map','MAP CREATOR')}${hqTool('hqMedals','medals','MEDALS')}<span class="hq-version">V54.0 / COMMAND HQ</span></div>`}
 function hqWrap(body,footer=false){$('menu').innerHTML=`<div class="hq-shell">${hqTop()}${body}${footer?hqFooter():''}</div>`;$('hqSettings').onclick=displaySettings;for(let [id,fn] of [['hqSquad',customize],['hqRecords',records],['hqEditor',editor],['hqMedals',seasonScreen]])if($(id))$(id).onclick=()=>{hqRoute='home';fn()};}
 function hqGo(route){hqRoute=route;menu()}
 function hqSetup(m){mode=m;hqGo('setup')}
 function hqSub(title,body,back='home'){hqWrap(`<div class="hq-submain"><div class="hq-subtitle"><button class="hq-back" id="hqBack" aria-label="Back">‹ BACK</button><h2>${title}</h2></div>${body}</div>`);$('hqBack').onclick=()=>hqGo(back)}
 function hqHome(){let complete=Math.min(profile.cleared||0,missions.length);hqWrap(`<div class="hq-main"><div class="hq-copy"><div class="hq-kicker">TURN-BASED TACTICAL COMBAT</div><h1>FRONTLINE<span>SQUAD WARFARE</span></h1><p class="hq-intro">Command your squad. Control the battlefield.</p><div class="hq-actions">${hqAction('hqPlay','play','PLAY','Skirmish · local battle · AI ranked',true)}${hqAction('hqCampaign','campaign','CAMPAIGN','Military operations')}${hqAction('hqOnline','online','MULTIPLAYER','Private rooms · ranked online')}${hqAction('hqTraining','training','TRAINING','Field trials and qualifications')}</div></div><aside class="hq-visual"><div class="hq-kicker">CAMPAIGN PROGRESS</div><h2>${complete} / ${missions.length}</h2><div class="hq-progress"><i style="width:${100*complete/missions.length}%"></i></div><p>Operations completed · ${MAPS.length-1} standard battlefields</p></aside></div>`,true);$('hqPlay').onclick=()=>hqGo('play');$('hqCampaign').onclick=()=>hqSetup('campaign');$('hqOnline').onclick=()=>hqGo('online');$('hqTraining').onclick=()=>hqSetup('challenge')}
 function hqPlay(){hqSub('Choose a battle',`<div class="hq-modecards">${hqAction('hqAI','play','SKIRMISH','Custom battle against AI',true)}${hqAction('hqLocal','squad','LOCAL 2P','Two players · one device')}${hqAction('hqAIRank','rank','AI RANKED','Offline rating and records')}</div>`);$('hqAI').onclick=()=>hqSetup('ai');$('hqLocal').onclick=()=>hqSetup('local');$('hqAIRank').onclick=()=>hqSetup('ranked')}
-function hqOnline(){hqSub('Multiplayer',`<div class="hq-modecards two">${hqAction('hqDirect','online','PRIVATE MATCH','Host or join by room code',true)}${hqAction('hqRank','rank','RANKED ONLINE','Verified rating · hosted service required')}</div><p class="mini">Direct private matches require internet access, not a manually run server. Verified ranked needs a configured hosted backend.</p>`);$('hqDirect').onclick=()=>{hqRoute='online';lobby()};$('hqRank').onclick=()=>{hqRoute='online';rankScreen()}}
+function hqOnline(){hqSub('Multiplayer',`<div class="hq-modecards">${hqAction('hqQuick','play','QUICK PLAY','Instant match · casual',true)}${hqAction('hqRank','rank','RANKED ONLINE','Glicko rating · RanaGames account')}${hqAction('hqDirect','online','PRIVATE MATCH','Host or join by room code')}</div><p class="mini">Quick Play and Ranked run on the RanaGames server with your free Frontline account — sign in with a username or Google. Private matches need no account, just a room code.</p>`);$('hqDirect').onclick=()=>{hqRoute='online';lobby()};$('hqQuick').onclick=()=>{hqRoute='online';flOpenLobby('quick')};$('hqRank').onclick=()=>{hqRoute='online';flOpenLobby('ranked')}}
 function hqSetupScreen(){let title={ai:'Skirmish',local:'Local battle',ranked:'AI ranked',campaign:'Campaign',challenge:'Training'}[mode]||'Skirmish',isCamp=mode==='campaign',isDrill=mode==='challenge',customRules=['ai','local'].includes(mode),list='',details='';if(isCamp){list=`<div class="field">OPERATION · ${profile.cleared}/${missions.length} COMPLETE</div><select id="hqMission" aria-label="Operation">${missions.map((m,i)=>`<option value="${i}" ${i===mission?'selected':''} ${i>profile.cleared?'disabled':''}>${i+1}. ${esc(m.name)}${i>profile.cleared?' — locked':''}</option>`).join('')}</select>`;details=`<div class="field">MISSION BRIEF</div><p class="missiontext">${esc(missions[mission].text)}</p><p class="mini">${esc(MAPS[missions[mission].map])}</p>`}else if(isDrill){list=`<div class="field">FIELD QUALIFICATION</div><select id="hqDrill" aria-label="Training challenge">${drills.map((d,i)=>`<option value="${i}" ${i===drill?'selected':''}>${esc(d.name)}${profile.drillBest?.[i]?' · '+(profile.drillBest[i].medal||medalFor(profile.drillBest[i].turns,d.turns)):''}</option>`).join('')}</select>`;details=`<div class="field">OBJECTIVE</div><p class="missiontext">${esc(drills[drill].desc)}</p><p class="mini">Best: ${profile.drillBest?.[drill]?profile.drillBest[drill].turns+' turns · '+profile.drillBest[drill].seconds+'s':'Not completed'}</p>`}else{list=`<div class="field">BATTLEFIELD</div><select id="hqMap" aria-label="Battlefield">${MAPS.map((n,i)=>`<option value="${i}" ${i===map?'selected':''} ${i===5&&!custom?'disabled':''}>${esc(n)}</option>`).join('')}</select><div class="field">${mode==='local'?'MATCH SETTINGS':'AI DIFFICULTY'}</div>${mode==='ranked'?'<p class="mini">ELITE · fixed difficulty</p>':mode==='local'?'<p class="mini">Two human commanders</p>':`<div class="choices">${[['easy','ROOKIE'],['normal','VETERAN'],['hard','ELITE']].map(([v,n])=>`<button data-hqdiff="${v}" class="${difficulty===v?'sel':''}">${n}</button>`).join('')}</div>`}`;details=customRules?`<div class="field">SQUAD SIZE</div><div class="hq-configrow">${[0,1].map(i=>`<select id="hqSize${i}" aria-label="${i?'Ember':'Cobalt'} squad size">${[1,2,3,4,5].map(n=>`<option value="${n}" ${squadChoice[i]===n?'selected':''}>${i?'Ember':'Cobalt'} ${n}</option>`).join('')}</select>`).join('')}</div><div class="field">RULESET</div><div class="choices"><button id="hqClassic" class="${classicChoice?'sel':''}">${classicChoice?'CLASSIC':'FULL ARSENAL'}</button><button id="hqSpecial" class="${specialistChoice&&!classicChoice?'sel':''}" ${classicChoice?'disabled':''}>SPECIALISTS ${specialistChoice&&!classicChoice?'ON':'OFF'}</button></div>`:'<div class="field">RATING</div><p class="missiontext">Local AI rank only. Does not affect verified online ratings.</p>'}hqSub(title,`<div class="hq-setup"><section class="hq-panel">${list}</section><section class="hq-panel">${details}</section></div><div class="hq-launch"><p class="mini">${isCamp?'Review briefing before deployment.':isDrill?'Practice your skills and earn medals.':'Side-view combat · destructible battlefield'}</p><button class="primary" id="start">${isCamp?'MISSION BRIEFING':isDrill?'START TRAINING':'DEPLOY SQUAD'}</button></div>`,isCamp||isDrill?'home':'play');if($('hqMission'))$('hqMission').onchange=e=>{mission=+e.target.value;map=missions[mission].map;menu()};if($('hqDrill'))$('hqDrill').onchange=e=>{drill=+e.target.value;map=drills[drill].map;menu()};if($('hqMap'))$('hqMap').onchange=e=>{map=+e.target.value;menu()};document.querySelectorAll('[data-hqdiff]').forEach(b=>b.onclick=()=>{difficulty=b.dataset.hqdiff;menu()});for(let i=0;i<2;i++)if($('hqSize'+i))$('hqSize'+i).onchange=e=>{squadChoice[i]=+e.target.value;menu()};if($('hqClassic'))$('hqClassic').onclick=()=>{classicChoice=!classicChoice;menu()};if($('hqSpecial'))$('hqSpecial').onclick=()=>{specialistChoice=!specialistChoice;save('specialists',specialistChoice);menu()};$('start').onclick=start}
 ui=function(){ui45();document.querySelector('.app').classList.toggle('hq-mode',stage==='menu'&&!$('overlay').classList.contains('hidden'))};
 menu=function(){if(stage!=='menu')hqRoute='home';menu45();if(hqRoute==='play')hqPlay();else if(hqRoute==='online')hqOnline();else if(hqRoute==='setup'&&['ai','local','ranked','campaign','challenge'].includes(mode))hqSetupScreen();else{hqRoute='home';hqHome()}ui()};
@@ -414,8 +488,8 @@ if(!authoritativeWorker){let lastMenuSound47=0;document.addEventListener('click'
 // V48–50: original HQ key art and navigation. Simulation and networking remain intact.
 const home47=hqHome, setup47=hqSetupScreen, lobby47=lobby, rank47=rankScreen, brief47=showBriefing;
 const art50=`<div class="hq-art50" aria-hidden="true"><svg viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hqSky50" x2="0" y2="1"><stop stop-color="#111c28"/><stop offset=".64" stop-color="#68716d"/><stop offset="1" stop-color="#b08a51"/></linearGradient><radialGradient id="hqSun50"><stop stop-color="#f7d49a" stop-opacity=".78"/><stop offset="1" stop-color="#d6a65c" stop-opacity="0"/></radialGradient><linearGradient id="hqFade50"><stop stop-color="#090f16"/><stop offset=".42" stop-color="#090f16" stop-opacity=".94"/><stop offset=".72" stop-color="#090f16" stop-opacity=".1"/><stop offset="1" stop-color="#090f16" stop-opacity=".08"/></linearGradient><linearGradient id="hqArmor50" x2=".9" y2="1"><stop stop-color="#8f8d73"/><stop offset=".25" stop-color="#53584e"/><stop offset="1" stop-color="#191f21"/></linearGradient><linearGradient id="hqSteel50" x2="0" y2="1"><stop stop-color="#62696b"/><stop offset=".45" stop-color="#20272c"/><stop offset="1" stop-color="#090e13"/></linearGradient><linearGradient id="hqGround50" x2="0" y2="1"><stop stop-color="#283136"/><stop offset="1" stop-color="#0b1118"/></linearGradient><pattern id="hqScan50" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4" stroke="#e7c687" opacity=".065"/></pattern></defs><path fill="url(#hqSky50)" d="M0 0h1200v680H0z"/><ellipse cx="1000" cy="225" rx="275" ry="220" fill="url(#hqSun50)"/><g class="drift" fill="#333d45"><path opacity=".6" d="M380 350 560 155 627 225 707 112 777 206 843 142 976 275 1090 145 1200 245V590H380Z"/><path fill="#a0a39b" opacity=".45" d="m560 155 67 70-36-16-25 10-12-31-41 25zm147-43 70 94-52-44-19 14-9-25-38 30zm136 30 133 133-67-45-51-45-25 14-28-15zm247 3 110 100-68-41-27 12-12-37-43 20z"/><path fill="#303b3f" d="M460 408 622 287 691 325 787 237 862 310 930 252 1021 342 1142 262 1200 295V680H460Z"/><path fill="#202b30" d="M480 480 630 391 735 424 856 330 982 390 1100 320 1200 380V680H480Z"/><g fill="#182327"><path d="M786 350h26v-40h24v-18h34v18h30v40h23v38H786z"/><path d="M951 372h35v-79h28v-22h20v101h31v35H951z"/><path d="M1060 405v-82h38v-25h24v26h37v-12h24v93z"/><path d="m734 390 27-105 27 105h-8l-19-80-19 80z"/><path d="M749 295h24v-28h-24z"/></g><g fill="#e7b86d" opacity=".6"><path d="M840 320h5v8h-5zm14 0h5v8h-5zm14 0h5v8h-5zm129-10h6v9h-6zm12 0h6v9h-6zm92 34h6v8h-6zm14 0h6v8h-6z"/></g></g><path fill="url(#hqGround50)" d="M0 510 160 492 300 520 540 487 675 532 802 480 914 505 1025 470 1200 499V680H0Z"/><g opacity=".6" stroke="#a58b61" fill="none"><path d="M735 510l50-28m-27 44 61-19m300 4 70-24m-90 58 50-24"/><path d="M1150 500l-17-66m33 65 15-73m-47 22 47 13m-40-2 38 17" stroke-width="3"/></g><g transform="translate(925 335) scale(1.22)" stroke-linejoin="round"><ellipse cx="-7" cy="204" rx="113" ry="12" fill="#070b0e" opacity=".8"/><g stroke="#11171b" stroke-width="22" stroke-linecap="round" fill="none"><path d="M-9 75-46 130-69 189M13 75 48 131 67 189"/><path d="M-22 5-66 36-111 9M22 8 40 38-17 27"/></g><g fill="url(#hqSteel50)" stroke="#5f655e" stroke-width="2"><path d="M-56 174h-22l-13 16v8h40zM56 175h22l20 16v7H53z"/><path d="m-54 121 23 10-14 25-20-7zM35 126l25-8 13 25-24 12z"/></g><path d="M-33-14 19-13 38 9 32 68 13 85-24 82-41 60-43 5z" fill="url(#hqArmor50)" stroke="#a29877" stroke-width="2"/><path d="M-45 4-63 14-63 66-44 76z" fill="#262f30" stroke="#73796b"/><path d="m-33 0 55 3 9 23-8 40-48 2-11-22z" fill="#333e3e" stroke="#778075"/><g fill="url(#hqArmor50)" stroke="#99957d" stroke-width=".8"><rect x="-28" y="28" width="16" height="23" rx="2"/><rect x="-8" y="28" width="16" height="23" rx="2"/><rect x="12" y="28" width="15" height="23" rx="2"/></g><path d="M-26 12h42v7h-42zM-33 68h60v8h-60z" fill="#131b20"/><path d="M-25-19Q-46-38-33-62Q-23-79 2-77Q30-74 36-53L34-33 18-28 9-15-14-15Z" fill="#0e1519" stroke="#807d6b" stroke-width="2"/><path d="M-39-47Q-40-83-4-89Q32-90 41-57L39-46 21-43-12-46Z" fill="url(#hqArmor50)" stroke="#b9aa87" stroke-width="2"/><path d="M-40-46h43l25 7-2 13-25 2-28-8z" fill="#111c25" stroke="#747f7f"/><path d="m-29-39 28 3 15 6-17 2-23-5z" fill="#86a5b1" opacity=".65"/><path d="M15-80v-5h12v13M-34-59h-10v19h11" fill="none" stroke="#adab94" stroke-width="4"/><g transform="translate(-105 9) rotate(-9)"><path d="M-75-10h117v16H-75z" fill="url(#hqSteel50)" stroke="#8a8f87" stroke-width="1.5"/><path d="M-109-5h34v6h-34zM-121-8h13v12h-13zM42-7h33v10L44 10z" fill="#1a2329" stroke="#697175"/><path d="M-20 6h18l-6 24h-15zM21 6h11l-6 19H15z" fill="#272e32"/><rect x="-12" y="-19" width="25" height="8" rx="2" fill="#151c22" stroke="#92938a"/><path d="M-67-6h39m-39 4h39m-39 4h39" stroke="#667478" stroke-width="1"/></g><g fill="#252d2c" stroke="#97917a"><circle cx="-103" cy="9" r="8"/><circle cx="-16" cy="27" r="8"/></g><path d="M-40-49-36-66-20-81M-41 5-30-13M-57 121-68 177M49 122l17 55" fill="none" stroke="#dbb780" stroke-width="2" opacity=".85"/></g><g fill="#efb86c" opacity=".8"><circle cx="820" cy="468" r="1.5"/><circle cx="1125" cy="408" r="2"/><circle cx="1081" cy="538" r="1.4"/><circle cx="754" cy="520" r="1.6"/><circle cx="1174" cy="449" r="1.3"/></g><path d="M0 0h1200v680H0z" fill="url(#hqScan50)"/><path d="M0 0h1200v680H0z" fill="url(#hqFade50)"/></svg></div>`;
-hqHome=function(){home47();let sh=$('menu').querySelector('.hq-shell');sh.classList.add('hq-home50');sh.insertAdjacentHTML('afterbegin',art50);sh.querySelector('.hq-version').textContent='V52.0 / COMMAND HQ';sh.querySelector('.hq-titlemark47').textContent='FIELD COMMAND / RANAGAMES';sh.querySelector('.hq-intro').textContent='Lead your squad. Own the battlefield.';};
-hqFooter=function(){return `<div class="hq-footer">${hqTool('hqSquad','squad','SQUAD')}${hqTool('hqRecords','records','RECORDS')}${hqTool('hqEditor','map','MAP CREATOR')}${hqTool('hqMedals','medals','MEDALS')}<span class="hq-version">V52.0 / COMMAND HQ</span></div>`};
+hqHome=function(){home47();let sh=$('menu').querySelector('.hq-shell');sh.classList.add('hq-home50');sh.insertAdjacentHTML('afterbegin',art50);sh.querySelector('.hq-version').textContent='V54.0 / COMMAND HQ';sh.querySelector('.hq-titlemark47').textContent='FIELD COMMAND / RANAGAMES';sh.querySelector('.hq-intro').textContent='Lead your squad. Own the battlefield.';};
+hqFooter=function(){return `<div class="hq-footer">${hqTool('hqSquad','squad','SQUAD')}${hqTool('hqRecords','records','RECORDS')}${hqTool('hqEditor','map','MAP CREATOR')}${hqTool('hqMedals','medals','MEDALS')}<span class="hq-version">V54.0 / COMMAND HQ</span></div>`};
 function metric50(label,value){return `<div class="hq50-metric"><span>${label}</span><strong>${value}</strong></div>`}
 hqSetupScreen=function(){setup47();if(mode!=='campaign'&&mode!=='challenge')return;let panel=$('menu').querySelectorAll('.hq-panel')[1],select=$(mode==='campaign'?'hqMission':'hqDrill');if(!panel||!select)return;let items=mode==='campaign'?missions:drills,chosen=mode==='campaign'?mission:drill;let div=document.createElement('div');div.innerHTML=`<div class="field">${mode==='campaign'?'OPERATION TRACKER':'QUALIFICATION TRACKER'}</div><div class="hq50-steps" role="group" aria-label="Choose ${mode==='campaign'?'operation':'qualification'}">${items.map((m,i)=>`<button data-step50="${i}" aria-label="${esc(m.name)}" title="${esc(m.name)}" ${mode==='campaign'&&i>profile.cleared?'disabled':''} class="${i===chosen?'sel':''} ${mode==='campaign'?i<profile.cleared?'cleared':'':profile.drillBest?.[i]?'cleared':''}">${String(i+1).padStart(2,'0')}</button>`).join('')}</div>`;panel.append(div);div.querySelectorAll('[data-step50]').forEach(b=>b.onclick=()=>{select.value=b.dataset.step50;select.dispatchEvent(new Event('change'))});if(mode==='campaign'){panel.insertAdjacentHTML('beforeend',metric50('ENEMY HEALTH',missions[mission].hp+' HP')+metric50('DIFFICULTY',esc(missions[mission].diff.toUpperCase())))}else{let best=profile.drillBest?.[drill];panel.insertAdjacentHTML('beforeend',metric50('MEDAL',best?esc(best.medal||medalFor(best.turns,drills[drill].turns)):'UNQUALIFIED'))}};
 // Move existing controls, retaining IDs, event handlers and asynchronous status targets.
@@ -493,5 +567,552 @@ for(let [px,ww] of [[34,42],[355,43],[745,44],[1060,42]]){let gy=ground(px);g.sa
 if(map>=6){for(let px of map===6?[365,735]:[410,690]){let gy=ground(px);g.save();g.strokeStyle='#c8b79980';g.lineWidth=1;for(let j=-18;j<=18;j+=9){let x=px+j;g.beginPath();g.moveTo(x-5,ground(x)+6);g.lineTo(x+3,ground(x)+16);g.stroke()}g.restore()}}v51GroundDetails(g);v51DecorCanvas=cv}ctx.drawImage(v51DecorCanvas,0,0)}
 
 $('pause').onclick=pause;$('sound').onclick=()=>{muted=!muted;$('sound').textContent='Sound: '+(muted?'off':'on');if(!muted)sound('start')};$('fire').onclick=()=>{if(human())fire()};$('skip').onclick=()=>{if(net?.ranked){sendRanked('skip');return}if(human()){stage='resolve';wait=.3;notify('Turn passed');ui()}};$('jump').onclick=jump;for(const [id,type,delta] of [['angleMinus','angle',-2],['anglePlus','angle',2],['powerMinus','power',-2],['powerPlus','power',2]])$(id).onclick=()=>{if(!human())return;if(type==='angle')angle=clamp(angle+delta,-180,180);else power=clamp(power+delta,20,100);ui()};document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>setWeapon(b.dataset.w));$('angle').oninput=e=>{if(human()){angle=+e.target.value;ui()}};$('power').oninput=e=>{if(human()){power=+e.target.value;ui()}};for(let [id,dir] of [['left',-1],['right',1]]){let b=$(id);b.onpointerdown=e=>{if(human()){e.preventDefault();b.setPointerCapture(e.pointerId);hold=dir;b.classList.add('held')}};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{hold=0;b.classList.remove('held')}}function aim(e){if(!human())return;let r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H/camera.scale+camera.top;angle=Math.atan2(y-(active.y-28),x-active.x)*180/Math.PI;ui()}c.onpointerdown=e=>{if(human()){c.setPointerCapture(e.pointerId);aimPointer=e.pointerId;aim(e)}};c.onpointermove=e=>{if(e.pointerId===aimPointer)aim(e)};c.onpointerup=c.onpointercancel=()=>aimPointer=null;window.addEventListener('keydown',e=>{if(e.target.matches('input,button')&&e.code==='Space')return;let k=e.key.length===1?e.key.toLowerCase():e.key;if(['ArrowLeft','ArrowRight','ArrowUp',' ','a','d','w','1','2','3','4','5','6','7','8','Escape'].includes(k))e.preventDefault();keys[k]=true;if(e.repeat)return;if(k==='Escape')pause();if(!human())return;if(k===' '){fire()}if(k==='w'||k==='ArrowUp')jump();if('12345678'.includes(k)&&k.length===1)setWeapon(WLIST[+k-1])});window.addEventListener('keyup',e=>keys[e.key.length===1?e.key.toLowerCase():e.key]=false);window.addEventListener('blur',()=>{hold=0;keys={};document.querySelectorAll('.held').forEach(b=>b.classList.remove('held'))});generate(0);makeUnits();menu();if(!authoritativeWorker)requestAnimationFrame(loop);
-</script><script>/* Muse publish layer: no long-press/right-click menu except in text fields; no pinch-zoom or double-tap zoom gestures */document.addEventListener('contextmenu',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;e.preventDefault()});document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('gesturechange',function(e){e.preventDefault()});document.addEventListener('dblclick',function(e){e.preventDefault()});</script>
+</script>
+
+
+<script>
+/* CLAUDE FORCE-LANDSCAPE (v53) — companions to the rotation CSS.
+   While the viewport is portrait, the game must lay out exactly as it
+   would on a landscape phone of the same size. Two rewrites achieve it,
+   both derived from the game's own styles (nothing hand-copied):
+   1) MEDIA SWAP — every dimensional/orientation media rule is
+      re-evaluated against the rotated frame (width = viewport height,
+      height = viewport width, orientation treated as landscape): rules
+      a real landscape phone would match are forced on, the rest off.
+      Originals are restored untouched in a landscape viewport.
+   2) UNIT SWAP — for each selector+property, the declaration that WINS
+      the game's cascade in that landscape state is re-issued with its
+      viewport units axis-swapped (dvh<->dvw, vh<->vw) into a generated
+      sheet that only applies in portrait. Only winning declarations are
+      mirrored: an overridden value (e.g. an old era's arena height that
+      a later layer replaces) stays overridden, exactly as on the phone.
+   Non-dimensional rules (prefers-reduced-motion etc.) are never touched.
+   Presentation only — no game state is read or changed. */
+(function () {
+  var myCss = document.getElementById('fl-orient-css');
+  var managed = [];
+  var decls = []; // every declaration: {selector, prop, value, media, order}
+  var order = 0;
+  function feat(txt, name) {
+    var m = txt.match(new RegExp('\\(' + name + ':\\s*([0-9.]+)px\\)'));
+    return m ? parseFloat(m[1]) : null;
+  }
+  function matchesRotated(txt, rw, rh) {
+    if (/orientation:\s*portrait/.test(txt)) return false;
+    var v;
+    if ((v = feat(txt, 'max-width')) !== null && rw > v) return false;
+    if ((v = feat(txt, 'min-width')) !== null && rw < v) return false;
+    if ((v = feat(txt, 'max-height')) !== null && rh > v) return false;
+    if ((v = feat(txt, 'min-height')) !== null && rh < v) return false;
+    return true;
+  }
+  function walk(rules, mediaTxt) {
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      if (r.type === 4) { /* MEDIA_RULE */
+        var txt = (r.media && r.media.mediaText) || '';
+        if (/orientation|min-width|max-width|min-height|max-height/.test(txt)) managed.push({ rule: r, orig: txt });
+        walk(r.cssRules, txt);
+      } else if (r.type === 1) { /* STYLE_RULE */
+        for (var d = 0; d < r.style.length; d++) {
+          var prop = r.style[d];
+          decls.push({ selector: r.selectorText, prop: prop, value: r.style.getPropertyValue(prop), media: mediaTxt, order: order++ });
+        }
+      }
+    }
+  }
+  for (var s = 0; s < document.styleSheets.length; s++) {
+    var sheet = document.styleSheets[s];
+    if (sheet.ownerNode === myCss) continue;
+    try { walk(sheet.cssRules, null); } catch (e) { /* cross-origin sheet: skip */ }
+  }
+  function swapUnits(css) {
+    return css.replace(/([0-9.]+)dvh/g, '\u0001$1\u0002')
+              .replace(/([0-9.]+)dvw/g, '$1dvh')
+              .replace(/\u0001([0-9.]+)\u0002/g, '$1dvw')
+              .replace(/([0-9.]+)vh/g, '\u0001$1\u0002')
+              .replace(/([0-9.]+)vw/g, '$1vh')
+              .replace(/\u0001([0-9.]+)\u0002/g, '$1vw');
+  }
+  function hasUnits(v) { return /d?vh|d?vw/.test(v); }
+  function buildFixSheet() {
+    var rw = window.innerHeight, rh = window.innerWidth;
+    var winners = new Map();
+    for (var i = 0; i < decls.length; i++) {
+      var d = decls[i];
+      if (d.media && !matchesRotated(d.media, rw, rh)) continue;
+      winners.set(d.selector + '|' + d.prop, d); // later declarations overwrite: the map ends with cascade winners
+    }
+    var bySel = {};
+    winners.forEach(function (d) {
+      if (!hasUnits(d.value)) return;
+      (bySel[d.selector] = bySel[d.selector] || []).push(d.prop + ':' + swapUnits(d.value));
+    });
+    var out = [];
+    for (var sel in bySel) out.push(sel + '{' + bySel[sel].join(';') + '}');
+    var el = document.getElementById('fl-orient-fix');
+    if (!el) {
+      el = document.createElement('style');
+      el.id = 'fl-orient-fix';
+      document.body.appendChild(el);
+    }
+    el.textContent = '@media (orientation:portrait){' + out.join('') + '}';
+  }
+  var mq = window.matchMedia('(orientation: portrait)');
+  function apply() {
+    var portrait = mq.matches;
+    var rw = window.innerHeight, rh = window.innerWidth;
+    for (var i = 0; i < managed.length; i++) {
+      var it = managed[i];
+      var target = !portrait ? it.orig : (matchesRotated(it.orig, rw, rh) ? 'all' : 'not all');
+      try { if (it.rule.media.mediaText !== target) it.rule.media.mediaText = target; } catch (e) { /* leave the rule as-is */ }
+    }
+    if (portrait) buildFixSheet();
+  }
+  if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
+  window.addEventListener('resize', apply);
+  window.addEventListener('orientationchange', apply);
+  apply();
+})();
+</script>
+<script>
+/* ============================================================
+   CLAUDE FRONTLINE ACCOUNTS + ONLINE LOBBY (v54)
+   The Kings & Dice-style account system for Frontline, running
+   on the same RanaGames server: username/password or Google
+   sign-in, QUICK PLAY (casual matchmaking) and RANKED
+   (Glicko-2 ladder) queues, dual-reported results with
+   server-verified forfeits. Matches themselves still play over
+   the /frontline relay transport above — this layer only adds
+   identity, matchmaking and ratings around it. Private room
+   play is untouched and needs no account.
+   Protocol: src/frontline-lobby.js on the server (fl* family
+   over the main socket). window.FL_LOBBY_URL /
+   window.FL_LOBBY_HTTP override the endpoints (local testing).
+   ============================================================ */
+(function () {
+  'use strict';
+  var WS_URL = window.FL_LOBBY_URL || 'wss://kings-and-dice-server.onrender.com/';
+  var HTTP_URL = window.FL_LOBBY_HTTP || 'https://kings-and-dice-server.onrender.com';
+  var TOKEN_KEY = 'frontline10_fltoken';
+  var S = {
+    ws: null, connecting: false, pendingCbs: [], token: null, account: null,
+    googleAuth: null, queueMode: null, queueSince: 0, queueTimer: null,
+    match: null,          // {matchId, mode, code, role, opponent}
+    reported: false, startedSent: false, lastResult: null,
+    recent: null, notice: '', screenMode: 'quick', concedeArmed: false
+  };
+  try { S.token = localStorage.getItem(TOKEN_KEY) || null; } catch (e) { /* storage off */ }
+
+  function saveToken(t) {
+    S.token = t;
+    try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch (e) { /* ignore */ }
+  }
+  function send(obj) {
+    if (S.ws && S.ws.readyState === 1) { try { S.ws.send(JSON.stringify(obj)); return true; } catch (e) { /* fall through */ } }
+    return false;
+  }
+  function connect(then) {
+    if (S.ws && S.ws.readyState === 1) { if (then) then(); return; }
+    if (then) S.pendingCbs.push(then);
+    if (S.connecting) return;
+    S.connecting = true;
+    var ws;
+    try { ws = new WebSocket(WS_URL); } catch (e) { S.connecting = false; S.pendingCbs = []; flNotice('Could not reach the RanaGames server.'); flRender(); return; }
+    S.ws = ws;
+    var opened = false;
+    ws.onopen = function () {
+      opened = true;
+      S.connecting = false;
+      if (S.token && !S.account) send({ type: 'flAuth', flToken: S.token });
+      if (S.queueMode && !S.match) send({ type: 'flQueueJoin', flToken: S.token, mode: S.queueMode });
+      if (S.match && !S.reported && S.pendingReport) { send(S.pendingReport); }
+      var cbs = S.pendingCbs; S.pendingCbs = [];
+      for (var i = 0; i < cbs.length; i++) { try { cbs[i](); } catch (e) { /* one bad callback must not kill the rest */ } }
+    };
+    ws.onmessage = function (ev) {
+      var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      if (!m || typeof m.type !== 'string' || m.type.indexOf('fl') !== 0) return;
+      onMessage(m);
+    };
+    ws.onclose = function () {
+      S.ws = null; S.connecting = false;
+      if (!opened && S.pendingCbs.length) {
+        S.pendingCbs = [];
+        flNotice('Could not reach the RanaGames server. Check your connection and try again.');
+        flRender();
+      }
+    };
+    ws.onerror = function () { try { ws.close(); } catch (e) { /* ignore */ } };
+  }
+  function flNotice(t) { S.notice = t || ''; }
+  function tierLine(r) {
+    if (!r) return '';
+    return r.provisional ? 'Provisional · ' + r.rating + ' RP' : r.tier.name + ' · ' + r.rating + ' RP';
+  }
+
+  function onMessage(m) {
+    switch (m.type) {
+      case 'flAuthOk': {
+        if (m.action === 'logout') { saveToken(null); S.account = null; S.recent = null; flRender(); return; }
+        if (m.flToken) saveToken(m.flToken);
+        S.account = m.account;
+        S.googleAuth = !!m.googleAuth;
+        flNotice('');
+        if (S.account && !S.account.needsName) send({ type: 'flDashboard', flToken: S.token });
+        flRender();
+        return;
+      }
+      case 'flAuthError': {
+        if (m.code === 'SESSION_EXPIRED') { saveToken(null); S.account = null; }
+        flNotice(m.message || m.code);
+        flRender();
+        return;
+      }
+      case 'flLobbyError': flNotice(m.message || m.code); flRender(); return;
+      case 'flGoogleLink': {
+        var url = m.url || '';
+        if (url && url.charAt(0) === '/') url = HTTP_URL + url;
+        if (url) window.open(url, '_blank');
+        return;
+      }
+      case 'flQueueState': {
+        if (m.state === 'waiting') { S.queueSince = Date.now(); startQueueTimer(); }
+        if (m.state === 'idle' || m.state === 'expired') {
+          S.queueMode = null; stopQueueTimer();
+          if (m.state === 'expired') flNotice('No opponent found — search timed out. Try again.');
+        }
+        flRender();
+        return;
+      }
+      case 'flMatchFound': {
+        stopQueueTimer();
+        S.queueMode = null;
+        S.match = { matchId: m.matchId, mode: m.mode, code: m.code, role: m.role, opponent: m.opponent };
+        S.reported = false; S.startedSent = false; S.pendingReport = null; S.lastResult = null;
+        flNotice('');
+        startMatch();
+        return;
+      }
+      case 'flMatchResult': {
+        S.lastResult = m;
+        if (m.account) S.account = m.account;
+        if (m.finalized) { S.reported = true; S.pendingReport = null; }
+        showResultLine();
+        return;
+      }
+      case 'flDashboard': {
+        if (m.account) S.account = m.account;
+        S.recent = m.recent || [];
+        flRender();
+        return;
+      }
+    }
+  }
+
+  /* ---------- match glue: ride the game's own relay flow ---------- */
+  function startMatch() {
+    var m = S.match;
+    if (!m) return;
+    flOpenScreen();
+    flNotice('Match found! Connecting…');
+    flRender();
+    // connectRoom() reads the private-lobby form fields, so render
+    // that screen first and set the rules for this queue mode.
+    lobby();
+    var menuEl2 = document.getElementById('menu');
+    if (menuEl2) menuEl2.dataset.flLobby = ''; // the private-room screen owns #menu now
+    var rules = document.getElementById('roomRules');
+    if (rules) {
+      rules.value = m.mode === 'ranked' ? 'competitive' : 'casual';
+      if (rules.onchange) rules.onchange();
+    }
+    var mapSel = document.getElementById('roomMap');
+    if (mapSel && m.role === 'host' && m.mode === 'quick') mapSel.value = String(map);
+    roomStatus('Match found vs ' + (m.opponent ? m.opponent.username : 'opponent') + ' — connecting…');
+    if (m.role === 'host' && typeof makeRoomCode === 'function') {
+      // connectRoom's host path always mints its own code — the
+      // private-room behaviour. A matchmade host must use the
+      // server-issued code or the joiner knocks on a different room
+      // (found by the v54 e2e, 2026-11-30). Stub the minter for
+      // exactly this one call; it restores itself.
+      var origMakeRoomCode = makeRoomCode;
+      makeRoomCode = function () { makeRoomCode = origMakeRoomCode; return m.code; };
+    }
+    connectRoom(m.role, m.code);
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (!S.match || S.match.matchId !== m.matchId || tries > 120) { clearInterval(iv); return; }
+      if (typeof net !== 'undefined' && net && net.room === m.code) {
+        net.flLobby = { matchId: m.matchId, mode: m.mode };
+        if (net.conn && net.conn.open && !S.startedSent) {
+          S.startedSent = true;
+          send({ type: 'flMatchStarted', flToken: S.token, matchId: m.matchId, relayKey: roomId(m.code) });
+        }
+        if (net.started) clearInterval(iv);
+      }
+    }, 250);
+  }
+
+  function report(result) {
+    if (!S.match || S.reported) return;
+    var msg = { type: 'flReportResult', flToken: S.token, matchId: S.match.matchId, result: result };
+    S.pendingReport = msg;
+    if (!send(msg)) connect();
+    if (result !== 'opponent-left') S.reported = true; // forfeit claims stay retryable until finalized
+  }
+
+  // The result line races the game's own end-screen render: the
+  // server's reply can land before the AFTER ACTION screen exists,
+  // or the render can wipe the line afterwards. Repaint it from the
+  // watcher until it sticks (found by the v54 e2e, 2026-11-30).
+  setInterval(function () {
+    if (S.lastResult && typeof stage !== 'undefined' && stage === 'end') showResultLine();
+  }, 900);
+
+  // Watch the game's own state for this match's end / abandonment.
+  var goneSince = 0;
+  setInterval(function () {
+    var m = S.match;
+    if (!m || S.reported) { goneSince = 0; return; }
+    var inNet = (typeof net !== 'undefined' && net && net.flLobby && net.flLobby.matchId === m.matchId);
+    if (inNet && typeof stage !== 'undefined' && stage === 'end' && typeof winner !== 'undefined') {
+      var seat = net.seat;
+      report(winner === -1 ? 'draw' : winner === seat ? 'win' : 'loss');
+      goneSince = 0;
+      return;
+    }
+    // Opponent vanished mid-match: the relay connection dropped
+    // and the battle never reached its end screen.
+    if (S.startedSent && typeof stage !== 'undefined' && stage !== 'end') {
+      var connGone = !inNet || !net.conn || !net.conn.open;
+      if (connGone) {
+        if (!goneSince) goneSince = Date.now();
+        else if (Date.now() - goneSince > 3000) { report('opponent-left'); goneSince = 0; }
+      } else goneSince = 0;
+    }
+  }, 700);
+
+  // Leaving a live queued match concedes it (a loss), it never
+  // claims the opponent left.
+  if (typeof leaveNet === 'function') {
+    var origLeaveNet = leaveNet;
+    leaveNet = function () {
+      if (S.match && !S.reported && S.startedSent && typeof stage !== 'undefined' && stage !== 'end') {
+        report('loss');
+      }
+      S.match = null; S.reported = false; S.pendingReport = null;
+      return origLeaveNet();
+    };
+  }
+  window.addEventListener('beforeunload', function () {
+    if (S.match && !S.reported && S.startedSent && typeof stage !== 'undefined' && stage !== 'end') {
+      send({ type: 'flReportResult', flToken: S.token, matchId: S.match.matchId, result: 'loss' });
+    }
+  });
+
+  function showResultLine() {
+    var m = S.lastResult;
+    if (!m) return;
+    var el = document.getElementById('flResultLine');
+    if (!el && typeof stage !== 'undefined' && stage === 'end') {
+      var menuEl = document.getElementById('menu');
+      if (menuEl && menuEl.querySelector('#again')) { // only on the AFTER ACTION screen
+        el = document.createElement('p');
+        el.id = 'flResultLine';
+        el.setAttribute('role', 'status');
+        menuEl.appendChild(el);
+      }
+    }
+    if (!el) return;
+    if (!m.finalized) {
+      el.textContent = m.note === 'waiting-for-opponent'
+        ? 'Result sent — waiting for your opponent\u2019s report…'
+        : 'Result: ' + (m.note || 'pending');
+      return;
+    }
+    if (m.mode === 'ranked' && m.ranked) {
+      var r = m.ranked;
+      var tierName = r.tierAfter ? (r.tierAfter.name || r.tierAfter) : '';
+      el.textContent = 'Ranked: ' + (r.delta >= 0 ? '+' : '') + r.delta + ' RP \u2192 ' + r.ratingAfter + ' RP' + (tierName ? ' \u00B7 ' + tierName : '');
+    } else {
+      el.textContent = 'Match recorded: ' + (m.outcome || '') + '.';
+    }
+  }
+
+  /* ---------- queue timer ---------- */
+  function startQueueTimer() {
+    stopQueueTimer();
+    S.queueTimer = setInterval(function () {
+      var el = document.getElementById('flQueueTime');
+      if (el && S.queueSince) el.textContent = Math.max(0, Math.floor((Date.now() - S.queueSince) / 1000)) + 's';
+      if (!S.queueMode) stopQueueTimer();
+    }, 500);
+  }
+  function stopQueueTimer() { if (S.queueTimer) { clearInterval(S.queueTimer); S.queueTimer = null; } }
+
+  /* ---------- the lobby screen ---------- */
+  function flOpenScreen() {
+    var ov = document.getElementById('overlay');
+    if (ov) ov.classList.remove('hidden');
+  }
+  window.flOpenLobby = function (modeWanted) {
+    if (modeWanted) S.screenMode = modeWanted;
+    flOpenScreen();
+    connect(function () {
+      if (S.token && S.account) send({ type: 'flDashboard', flToken: S.token });
+    });
+    flRender();
+    discoverGoogle();
+  };
+  function discoverGoogle() {
+    if (S.googleAuth !== null) return;
+    S.googleAuth = false; // until proven; flAuthOk also carries the flag
+    try {
+      fetch(HTTP_URL + '/health').then(function (r) { return r.json(); }).then(function (j) {
+        if (typeof j.frontlineGoogleAuth === 'boolean') { S.googleAuth = j.frontlineGoogleAuth; flRender(); }
+      }).catch(function () { /* stay hidden */ });
+    } catch (e) { /* stay hidden */ }
+  }
+
+  function flRender() {
+    var menuEl = document.getElementById('menu');
+    if (!menuEl || !menuEl.dataset.flLobby) return; // only repaint our own screen
+    var a = S.account;
+    var notice = S.notice ? '<p class="mini" role="status" style="color:#e8b64c">' + esc(S.notice) + '</p>' : '';
+    if (!a) {
+      menuEl.innerHTML =
+        '<div class="eyebrow">RANAGAMES ACCOUNT · ONLINE</div><h2>' + (S.screenMode === 'ranked' ? 'Ranked Online' : 'Quick Play') + '</h2>' +
+        '<p>Sign in to play ' + (S.screenMode === 'ranked' ? 'ranked matches on the Glicko ladder' : 'instant casual matches') + ' against other players. New here? Create a free account — or use Google.</p>' +
+        '<div class="field">USERNAME</div><input id="flUser" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" style="width:100%">' +
+        '<div class="field">PASSWORD</div><input id="flPass" type="password" maxlength="72" autocomplete="current-password" style="width:100%">' +
+        notice +
+        '<button class="primary" id="flLogin">SIGN IN</button>' +
+        '<button class="secondary" id="flRegister">CREATE ACCOUNT</button>' +
+        (S.googleAuth ? '<button class="secondary" id="flGoogle">CONTINUE WITH GOOGLE</button>' : '') +
+        '<p class="mini">Just playing a friend? Private rooms need no account.</p>' +
+        '<button class="secondary" id="flPrivate">PRIVATE MATCH</button>' +
+        '<button class="secondary" id="flBack">BACK</button>';
+      $('flLogin').onclick = function () { flNotice(''); sendAuth('flLogin'); };
+      $('flRegister').onclick = function () { flNotice(''); sendAuth('flRegister'); };
+      if ($('flGoogle')) $('flGoogle').onclick = function () { window.location.href = HTTP_URL + '/auth/google/frontline/start'; };
+      $('flPrivate').onclick = function () { menuEl.dataset.flLobby = ''; lobby(); };
+      $('flBack').onclick = function () { menuEl.dataset.flLobby = ''; menu(); };
+    } else if (a.needsName) {
+      menuEl.innerHTML =
+        '<div class="eyebrow">RANAGAMES ACCOUNT · ONLINE</div><h2>Claim your name</h2>' +
+        '<p>Your Google sign-in worked. Pick the username other players will see.</p>' +
+        '<div class="field">USERNAME</div><input id="flName" maxlength="20" autocapitalize="none" spellcheck="false" style="width:100%">' +
+        notice +
+        '<button class="primary" id="flClaim">CLAIM NAME</button>' +
+        '<button class="secondary" id="flOut">SIGN OUT</button>';
+      $('flClaim').onclick = function () {
+        connect(function () { send({ type: 'flClaimName', flToken: S.token, name: ($('flName').value || '').trim() }); });
+      };
+      $('flOut').onclick = signOut;
+    } else {
+      var r = a.rating || {};
+      var recent = '';
+      if (S.recent && S.recent.length) {
+        recent = '<div class="field">RECENT MATCHES</div>' + S.recent.map(function (x) {
+          return '<p class="mini">' + esc(x.mode === 'ranked' ? 'Ranked' : 'Quick') + ' vs ' + esc(x.opponent || '?') + ' — ' +
+            (x.result === 'win' ? 'WIN' : x.result === 'draw' ? 'DRAW' : 'LOSS') +
+            (x.delta !== null && x.delta !== undefined ? ' (' + (x.delta >= 0 ? '+' : '') + x.delta + ' RP)' : '') + '</p>';
+        }).join('');
+      }
+      var lastLine = '';
+      if (S.lastResult && S.lastResult.finalized) {
+        lastLine = S.lastResult.mode === 'ranked' && S.lastResult.ranked
+          ? '<p class="mini">Last match: ' + (S.lastResult.ranked.delta >= 0 ? '+' : '') + S.lastResult.ranked.delta + ' RP \u2192 ' + S.lastResult.ranked.ratingAfter + ' RP</p>'
+          : '<p class="mini">Last match recorded: ' + esc(S.lastResult.outcome || '') + '</p>';
+      }
+      var queueBlock;
+      if (S.queueMode) {
+        queueBlock = '<p id="netStatus" role="status">Searching for an opponent… <span id="flQueueTime">0s</span></p>' +
+          '<button class="secondary" id="flCancelQ">CANCEL SEARCH</button>';
+      } else {
+        queueBlock =
+          '<button class="primary" id="flQuick">QUICK PLAY</button>' +
+          '<button class="primary" id="flRanked" style="background:#243542;color:#e8edf0;border-color:#435762">RANKED</button>';
+      }
+      menuEl.innerHTML =
+        '<div class="eyebrow">RANAGAMES ACCOUNT · ONLINE</div><h2>' + esc(a.username || '') + '</h2>' +
+        '<p>' + esc(tierLine(r)) + (r.provisional ? ' \u00B7 ' + Math.max(0, 10 - (r.matches || 0)) + ' placement matches left' : '') + '<br>' +
+        'Ranked ' + (r.wins || 0) + 'W \u00B7 ' + (r.losses || 0) + 'L \u00B7 ' + (r.draws || 0) + 'D &nbsp;|&nbsp; Quick ' +
+        (a.casual ? a.casual.wins : 0) + 'W \u00B7 ' + (a.casual ? a.casual.losses : 0) + 'L \u00B7 ' + (a.casual ? a.casual.draws : 0) + 'D</p>' +
+        lastLine + notice + queueBlock + recent +
+        '<button class="secondary" id="flPrivate">PRIVATE MATCH</button>' +
+        (a.googleLinked ? '' : (S.googleAuth ? '<button class="secondary" id="flLink">LINK GOOGLE</button>' : '')) +
+        '<button class="secondary" id="flOut">SIGN OUT</button>' +
+        '<button class="secondary" id="flBack">BACK</button>';
+      if ($('flQuick')) $('flQuick').onclick = function () { joinQueue('quick'); };
+      if ($('flRanked')) $('flRanked').onclick = function () { joinQueue('ranked'); };
+      if ($('flCancelQ')) $('flCancelQ').onclick = function () {
+        S.queueMode = null; stopQueueTimer();
+        connect(function () { send({ type: 'flQueueCancel', flToken: S.token }); });
+        flRender();
+      };
+      $('flPrivate').onclick = function () { menuEl.dataset.flLobby = ''; lobby(); };
+      if ($('flLink')) $('flLink').onclick = function () {
+        connect(function () { send({ type: 'flLinkGoogleStart', flToken: S.token }); });
+      };
+      $('flOut').onclick = signOut;
+      $('flBack').onclick = function () { menuEl.dataset.flLobby = ''; menu(); };
+    }
+    if (typeof ui === 'function') ui();
+  }
+  function sendAuth(type) {
+    var u = ($('flUser').value || '').trim();
+    var p = $('flPass').value || '';
+    connect(function () { send({ type: type, username: u, password: p }); });
+  }
+  function signOut() {
+    connect(function () { send({ type: 'flLogout', flToken: S.token }); });
+    saveToken(null); S.account = null; S.recent = null; S.queueMode = null; stopQueueTimer();
+    setTimeout(flRender, 60);
+  }
+  function joinQueue(mode) {
+    S.screenMode = mode;
+    S.queueMode = mode;
+    S.lastResult = null;
+    flNotice('');
+    connect(function () { send({ type: 'flQueueJoin', flToken: S.token, mode: mode }); });
+    flRender();
+  }
+
+  // flRender only paints when the menu is showing OUR screen;
+  // mark it whenever we open it.
+  var origFlOpen = window.flOpenLobby;
+  window.flOpenLobby = function (modeWanted) {
+    var menuEl = document.getElementById('menu');
+    if (menuEl) menuEl.dataset.flLobby = '1';
+    origFlOpen(modeWanted);
+  };
+
+  /* ---------- Google return + stored session ---------- */
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var gCode = params.get('frontlineGoogleCode');
+    var gErr = params.get('frontlineGoogleError');
+    if (gCode || gErr) {
+      params.delete('frontlineGoogleCode'); params.delete('frontlineGoogleError');
+      var clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+      try { window.history.replaceState(null, '', clean); } catch (e) { /* ignore */ }
+      if (gCode) {
+        connect(function () { send({ type: 'flAuthGoogleRedeem', code: gCode }); });
+        S.screenMode = 'ranked';
+        setTimeout(function () { window.flOpenLobby('ranked'); }, 400);
+      } else {
+        flNotice('Google sign-in did not complete (' + gErr + ').');
+        setTimeout(function () { window.flOpenLobby('ranked'); }, 400);
+      }
+    } else if (S.token) {
+      connect(); // warm the session in the background
+    }
+  } catch (e) { /* URL APIs unavailable: no Google return handling */ }
+
+  setInterval(showResultLine, 1500); // keep the result line in place across HUD repaints
+})();
+</script>
 </body></html>
