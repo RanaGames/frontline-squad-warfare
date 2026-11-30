@@ -285,7 +285,7 @@ for(const x0 of [100,195,290,810,905,1000])for(let i=x0-18;i<=x0+18;i++)terrain[
 function makeUnits(){units=[];let ns=sizes();for(let t=0;t<2;t++)for(let i=0;i<ns[t];i++){let x=t===0?100+i*(ns[t]>3?65:95):1000-i*(ns[t]>3?65:95);if(mode==='challenge'&&t===1)x=drills[drill].x[i];let hp=mode==='challenge'&&t===1?drills[drill].hp:100;units.push({id:t*Math.max(3,ns[0])+i,t,i,name:mode==='challenge'&&t===1?'TARGET '+(i+1):((t===0?profile.names:['ASH','ROOK','FLINT'])[i]||'UNIT '+(i+1)),x,y:ground(x),vx:0,vy:0,hp,maxhp:hp,shield:false,face:t===0?1:-1,walk:0,hit:0,dead:false})}}
 function recordEvent(s){battleLog.unshift(s);battleLog=battleLog.slice(0,4)}
 function shotPreview(){if(!active||!human()||!['rifle','grenade','rocket','mortar','shotgun','impact'].includes(weapon))return null;let key=[weapon,angle,power,wind,active.x,active.y,...units.map(u=>[u.x,u.y,u.dead].join(':')),fortRevision].join('|');if(!previewCache||previewCache.key!==key)previewCache={key,q:trajectory(active,weapon,angle,power,true)};return previewCache.q}
-function notify(s){$('toast').textContent=s}function menu(){resetVisuals();stage='menu';active=null;projectiles=[];particles=[];texts=[];corpses=[];rings=[];generate(map);makeUnits();notify('Choose a battle to begin');$('overlay').classList.remove('hidden');$('menu').innerHTML=`<div class="eyebrow">RANAGAMES ORIGINAL · VERSION 75.0 · COMMAND HQ</div><h1>FRONTLINE<span>SQUAD WARFARE</span></h1><div class="profilebar"><span>LV ${1+Math.floor(profile.xp/100)}</span><span>${esc(profile.name)}</span><span>${rank()} · ${profile.rating} RP</span><span>${profile.wins} W / ${profile.losses} L</span></div><div class="field">SELECT OPERATION</div><div class="choices">${[['ai','SKIRMISH'],['local','LOCAL 2P'],['campaign','CAMPAIGN'],['ranked','AI RANKED'],['challenge','CHALLENGES'],['online','ONLINE']].map(([v,n])=>`<button data-mode="${v}" class="${mode===v?'sel':''}">${n}</button>`).join('')}</div>${mode==='campaign'?`<div class="field">OPERATIONS · ${profile.cleared}/${missions.length} COMPLETE</div><div class="choices">${missions.map((m,i)=>`<button data-mission="${i}" ${i>profile.cleared?'disabled':''} class="${mission===i?'sel':''}">${i+1}. ${m.name}</button>`).join('')}</div><p class="missiontext">${missions[mission].text}</p>`:mode==='challenge'?`<div class="field">MARKSMANSHIP & FIELD TRIALS</div><div class="choices">${drills.map((d,i)=>`<button data-drill="${i}" class="${drill===i?'sel':''}">${d.name}${profile.drillBest?.[i]?' · '+(profile.drillBest[i].medal||medalFor(profile.drillBest[i].turns,d.turns)):''}</button>`).join('')}</div><p class="missiontext">${drills[drill].desc}</p><p class="mini">Best: ${profile.drillBest?.[drill]?profile.drillBest[drill].turns+' turns · '+profile.drillBest[drill].seconds+'s':'Not completed'}</p>`:mode==='online'?'<p>Play private online matches directly with a friend. Create or join a room using an eight-character code. No server installation required.</p>':`<div class="field">BATTLEFIELD</div><div class="choices">${MAPS.map((n,i)=>`<button data-map="${i}" class="${map===i?'sel':''}" ${i===5&&!custom?'disabled':''}>${n}</button>`).join('')}</div><p class="mini">${map===6?'Raised earth berms interrupt direct fire. Lob explosives over cover.':map===7?'High ridges and uneven ground reward careful positioning.':'Destroy terrain, reposition and eliminate the enemy squad.'}</p><div class="field">AI DIFFICULTY</div><div class="choices">${[['easy','ROOKIE'],['normal','VETERAN'],['hard','ELITE']].map(([v,n])=>`<button data-diff="${v}" class="${difficulty===v?'sel':''}">${n}</button>`).join('')}</div>${['ai','local'].includes(mode)?`<div class="field">CUSTOM SQUADS & RULESET</div><div class="choices"><select id="size0" aria-label="Cobalt squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[0]===n?'selected':''} value="${n}">Cobalt ${n}</option>`).join('')}</select><select id="size1" aria-label="Ember squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[1]===n?'selected':''} value="${n}">Ember ${n}</option>`).join('')}</select><button id="classicToggle" class="${classicChoice?'sel':''}">${classicChoice?'CLASSIC: ON':'FULL ARSENAL'}</button></div>`:''}` }<button class="primary deploy" id="start">${mode==='online'?'ONLINE LOBBY':'DEPLOY SQUAD'}</button><div class="choices" style="margin-top:7px"><button id="customize">SQUAD & PROFILE</button><button id="editor">MAP CREATOR</button><button id="records">RECORDS</button></div>`;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;if(mode==='challenge')map=drills[drill].map;menu()});document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{generate(+b.dataset.map);makeUnits();menu()});document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{difficulty=b.dataset.diff;menu()});document.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{mission=+b.dataset.mission;menu()});document.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>{drill=+b.dataset.drill;map=drills[drill].map;menu()});for(let i=0;i<2;i++){let e=$('size'+i);if(e)e.onchange=()=>{squadChoice[i]=+e.value;menu()}}if($('classicToggle'))$('classicToggle').onclick=()=>{classicChoice=!classicChoice;menu()};$('start').onclick=mode==='online'?lobby:start;$('customize').onclick=customize;$('editor').onclick=editor;$('records').onclick=records;ui()}
+function notify(s){$('toast').textContent=s}function menu(){resetVisuals();stage='menu';active=null;projectiles=[];particles=[];texts=[];corpses=[];rings=[];generate(map);makeUnits();notify('Choose a battle to begin');$('overlay').classList.remove('hidden');$('menu').innerHTML=`<div class="eyebrow">RANAGAMES ORIGINAL · VERSION 76.0 · COMMAND HQ</div><h1>FRONTLINE<span>SQUAD WARFARE</span></h1><div class="profilebar"><span>LV ${1+Math.floor(profile.xp/100)}</span><span>${esc(profile.name)}</span><span>${rank()} · ${profile.rating} RP</span><span>${profile.wins} W / ${profile.losses} L</span></div><div class="field">SELECT OPERATION</div><div class="choices">${[['ai','SKIRMISH'],['local','LOCAL 2P'],['campaign','CAMPAIGN'],['ranked','AI RANKED'],['challenge','CHALLENGES'],['online','ONLINE']].map(([v,n])=>`<button data-mode="${v}" class="${mode===v?'sel':''}">${n}</button>`).join('')}</div>${mode==='campaign'?`<div class="field">OPERATIONS · ${profile.cleared}/${missions.length} COMPLETE</div><div class="choices">${missions.map((m,i)=>`<button data-mission="${i}" ${i>profile.cleared?'disabled':''} class="${mission===i?'sel':''}">${i+1}. ${m.name}</button>`).join('')}</div><p class="missiontext">${missions[mission].text}</p>`:mode==='challenge'?`<div class="field">MARKSMANSHIP & FIELD TRIALS</div><div class="choices">${drills.map((d,i)=>`<button data-drill="${i}" class="${drill===i?'sel':''}">${d.name}${profile.drillBest?.[i]?' · '+(profile.drillBest[i].medal||medalFor(profile.drillBest[i].turns,d.turns)):''}</button>`).join('')}</div><p class="missiontext">${drills[drill].desc}</p><p class="mini">Best: ${profile.drillBest?.[drill]?profile.drillBest[drill].turns+' turns · '+profile.drillBest[drill].seconds+'s':'Not completed'}</p>`:mode==='online'?'<p>Play private online matches directly with a friend. Create or join a room using an eight-character code. No server installation required.</p>':`<div class="field">BATTLEFIELD</div><div class="choices">${MAPS.map((n,i)=>`<button data-map="${i}" class="${map===i?'sel':''}" ${i===5&&!custom?'disabled':''}>${n}</button>`).join('')}</div><p class="mini">${map===6?'Raised earth berms interrupt direct fire. Lob explosives over cover.':map===7?'High ridges and uneven ground reward careful positioning.':'Destroy terrain, reposition and eliminate the enemy squad.'}</p><div class="field">AI DIFFICULTY</div><div class="choices">${[['easy','ROOKIE'],['normal','VETERAN'],['hard','ELITE']].map(([v,n])=>`<button data-diff="${v}" class="${difficulty===v?'sel':''}">${n}</button>`).join('')}</div>${['ai','local'].includes(mode)?`<div class="field">CUSTOM SQUADS & RULESET</div><div class="choices"><select id="size0" aria-label="Cobalt squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[0]===n?'selected':''} value="${n}">Cobalt ${n}</option>`).join('')}</select><select id="size1" aria-label="Ember squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[1]===n?'selected':''} value="${n}">Ember ${n}</option>`).join('')}</select><button id="classicToggle" class="${classicChoice?'sel':''}">${classicChoice?'CLASSIC: ON':'FULL ARSENAL'}</button></div>`:''}` }<button class="primary deploy" id="start">${mode==='online'?'ONLINE LOBBY':'DEPLOY SQUAD'}</button><div class="choices" style="margin-top:7px"><button id="customize">SQUAD & PROFILE</button><button id="editor">MAP CREATOR</button><button id="records">RECORDS</button></div>`;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;if(mode==='challenge')map=drills[drill].map;menu()});document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{generate(+b.dataset.map);makeUnits();menu()});document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{difficulty=b.dataset.diff;menu()});document.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{mission=+b.dataset.mission;menu()});document.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>{drill=+b.dataset.drill;map=drills[drill].map;menu()});for(let i=0;i<2;i++){let e=$('size'+i);if(e)e.onchange=()=>{squadChoice[i]=+e.value;menu()}}if($('classicToggle'))$('classicToggle').onclick=()=>{classicChoice=!classicChoice;menu()};$('start').onclick=mode==='online'?lobby:start;$('customize').onclick=customize;$('editor').onclick=editor;$('records').onclick=records;ui()}
 function customize(){$('menu').innerHTML=`<div class="eyebrow">PERSONNEL</div><h2>Squad customization</h2><div class="field">COMMANDER NAME</div><input id="pname" maxlength="18" value="${esc(profile.name)}"><div class="field">SOLDIER CALLSIGNS</div><div class="choices">${profile.names.map((n,i)=>`<input id="nm${i}" maxlength="10" value="${esc(n)}" style="width:29%">`).join('')}</div><div class="field">UNIFORM</div><select id="skin">${['classic','forest','arctic','desert','midnight'].map((n,i)=>`<option ${profile.skin===n?'selected':''} ${i>0&&profile.xp<i*100?'disabled':''} value="${n}">${n.toUpperCase()}${i?' · '+i*100+' XP':''}</option>`).join('')}</select><div class="field">HEADGEAR · COSMETIC</div><select id="helmet">${['standard','recon','heavy','officer'].map((n,i)=>`<option value="${n}" ${(profile.helmet||'standard')===n?'selected':''} ${profile.xp<i*150?'disabled':''}>${n.toUpperCase()}${i?' · '+i*150+' XP':''}</option>`).join('')}</select><button class="primary" id="saveprofile">SAVE SQUAD</button><button class="secondary" id="back">BACK</button>`;$('saveprofile').onclick=()=>{profile.name=$('pname').value.trim()||'COMMANDER';profile.names=[0,1,2].map(i=>$('nm'+i).value.trim()||'UNIT '+(i+1));profile.skin=$('skin').value;profile.helmet=$('helmet').value;save('profile',profile);makeUnits();menu()};$('back').onclick=menu}
 function records(){$('menu').innerHTML=`<div class="eyebrow">SERVICE RECORD</div><h2>${rank()} · ${profile.rating} RP</h2><p>AI ranked rating is local to this device. Direct rooms are unranked. Hosted ranked is a separate service.</p><p>${profile.xp} XP · ${profile.wins} wins · ${profile.losses} losses · ${profile.cleared}/${missions.length} campaign missions</p><p>Service: ${profile.service?.kills||0} eliminations · ${profile.service?.headshots||0} headshot hits · ${profile.service?.shots?Math.round(100*profile.service.accurate/profile.service.shots):0}% attack accuracy</p><p>Qualifications: ${Object.keys(profile.drillBest||{}).length}/${drills.length}</p>${profile.history.slice(0,8).map(h=>`<p>${esc(h.mode)} · ${esc(h.result)} · ${h.rounds} rounds</p>`).join('')||'<p>No completed battles yet.</p>'}<button class="primary" id="back">BACK</button>`;$('back').onclick=menu}
 function editor(){let draft=custom?custom.slice():Array.from({length:W},(_,x)=>430+30*Math.sin(x/90));$('menu').innerHTML='<div class="eyebrow">FIELD ENGINEER</div><h2>Map creator</h2><p>Drag to shape terrain. Spawn platforms are leveled automatically.</p><div class="editor"><canvas id="editCanvas" width="550" height="310"></canvas></div><div class="choices"><button id="flat">FLAT</button><button id="hills">HILLS</button><button id="exportMap">EXPORT</button><button id="importMap">IMPORT</button></div><input id="mapFile" type="file" accept=".json" hidden><button class="primary" id="savemap">SAVE BATTLEFIELD</button><button class="secondary" id="back">BACK</button>';let ec=$('editCanvas'),e=ec.getContext('2d'),down=false;function draw(){e.fillStyle='#354f64';e.fillRect(0,0,550,310);e.fillStyle='#7e986e';e.beginPath();e.moveTo(0,310);for(let x=0;x<W;x+=2)e.lineTo(x/2,draft[x]/2);e.lineTo(550,310);e.fill();for(let x of [100,195,290,810,905,1000]){e.fillStyle=x<500?'#62d9ff':'#ff8c6d';e.fillRect(x/2-3,draft[x]/2-12,6,12)}}function paint(ev){let r=ec.getBoundingClientRect(),x=clamp(Math.round((ev.clientX-r.left)/r.width*W),0,W-1),y=clamp((ev.clientY-r.top)/r.height*H,220,535);for(let i=Math.max(0,x-35);i<Math.min(W,x+36);i++){let f=1-Math.abs(i-x)/36;draft[i]=draft[i]*(1-f)+y*f}draw()}ec.onpointerdown=ev=>{down=true;ec.setPointerCapture(ev.pointerId);paint(ev)};ec.onpointermove=ev=>{if(down)paint(ev)};ec.onpointerup=ec.onpointercancel=()=>down=false;$('flat').onclick=()=>{draft.fill(430);draw()};$('hills').onclick=()=>{draft=draft.map((_,x)=>430+55*Math.sin(x/95));draw()};$('exportMap').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draft)],{type:'application/json'}));a.download='frontline-map.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importMap').onclick=()=>$('mapFile').click();$('mapFile').onchange=async ev=>{try{let a=JSON.parse(await ev.target.files[0].text());if(!Array.isArray(a)||a.length!==W||a.some(x=>!Number.isFinite(x)))throw Error();draft=a.map(x=>clamp(x,220,535));draw()}catch{notify('Invalid map file')}};$('savemap').onclick=()=>{custom=draft.slice();save('map',custom);generate(5);makeUnits();menu()};$('back').onclick=menu;draw()}
@@ -1492,4 +1492,119 @@ window.__FL_AUDIO = { version: 'pack-4', ctx: function(){ return !!AC; }, music:
 </script>
 
 
+<script>
+/* OPEN MATCHES (main build) — the public server browser over the
+   RanaGames server's or* listing family, added to the Online HQ
+   beside Quick Play / Ranked / Private Match. No account needed:
+   a display name kept on this device (prefilled from the signed-in
+   Frontline account when there is one). Hosting reuses the game's
+   own private-room flow (the room code is published to the board
+   while the host waits); joining drives the same flow with the
+   listed code. The listing heartbeat runs while the host waits and
+   stops the moment the match starts or the host backs out. */
+(function(){
+'use strict';
+var CG_URL = window.FL_OM_URL || 'wss://kings-and-dice-server.onrender.com/';
+var ws = null, connecting = false, waiters = [];
+var hostingOpen = false, publishedCode = '', lastPublish = 0, watchTimer = null, listTimer = null;
+function cgName(){ try { return localStorage.getItem('frontline10_omname') || ''; } catch (e) { return ''; } }
+function cgSetName(v){ try { localStorage.setItem('frontline10_omname', v); } catch (e) {} }
+function myName(){ var n = cgName(); if (!n && typeof flUser !== 'undefined' && flUser && flUser.username) n = flUser.username; if (!n) { n = 'Player-' + Math.floor(1000 + Math.random() * 9000); cgSetName(n); } return n; }
+function connect(cb){
+  if (ws && ws.readyState === 1) { cb && cb(true); return; }
+  if (cb) waiters.push(cb);
+  if (connecting) return;
+  connecting = true;
+  try { ws = new WebSocket(CG_URL); } catch (e) { connecting = false; flush(false); return; }
+  ws.onopen = function(){ connecting = false; flush(true); };
+  ws.onmessage = function(ev){ var m; try { m = JSON.parse(ev.data); } catch (e) { return; } handle(m); };
+  ws.onclose = function(){ ws = null; connecting = false; flush(false); };
+  ws.onerror = function(){ try { ws.close(); } catch (e) {} };
+}
+function flush(ok){ var w = waiters; waiters = []; w.forEach(function(cb){ try { cb(ok); } catch (e) {} }); }
+function send(obj){ connect(function(ok){ if (ok && ws) { try { ws.send(JSON.stringify(obj)); } catch (e) {} } }); }
+function handle(m){
+  if (m.type === 'orRooms' && m.game === 'frontline') renderRooms(m.rooms || []);
+  if (m.type === 'orPublished') { lastPublish = Date.now(); var s = document.querySelector('#cgStatus'); if (s && hostingOpen) s.textContent = 'Your match is listed publicly — waiting for a player to join.'; }
+  if (m.type === 'orError') { var s2 = document.querySelector('#cgStatus'); if (s2) s2.textContent = m.message || 'Server error.'; }
+}
+function stopListPoll(){ if (listTimer) { clearInterval(listTimer); listTimer = null; } }
+function renderRooms(rooms){
+  var box = document.querySelector('#cgRooms'); if (!box) return;
+  if (!rooms.length) { box.innerHTML = '<p class="mini">No open matches right now. Host one — players will see it here and join you.</p>'; return; }
+  box.innerHTML = rooms.map(function(r){
+    var meta = [r.mode, r.note].filter(Boolean).join(' · ');
+    return '<div class="choices" style="align-items:center;margin-bottom:8px"><div style="flex:2;text-align:left"><strong>' + esc(r.host) + '</strong>' + (meta ? '<div class="mini">' + esc(meta) + '</div>' : '') + '</div><button data-cgjoin="' + esc(r.code) + '">JOIN</button></div>';
+  }).join('');
+  box.querySelectorAll('[data-cgjoin]').forEach(function(b){ b.onclick = function(){ cgJoin(b.getAttribute('data-cgjoin')); }; });
+}
+window.cgBrowser = function(){
+  stopListPoll();
+  hqSub('Open matches', '<div class="field">YOUR DISPLAY NAME</div><input id="cgNameInput" maxlength="16" value="' + esc(myName()) + '" aria-label="Display name" autocomplete="off" spellcheck="false" style="width:100%">' +
+    '<div class="field" style="margin-top:12px">OPEN MATCHES</div><div id="cgRooms"><p class="mini">Loading open matches…</p></div>' +
+    '<p id="cgStatus" class="mini" role="status" aria-live="polite"></p>' +
+    '<button class="primary" id="cgHost">HOST AN OPEN MATCH</button>');
+  var inp = document.querySelector('#cgNameInput');
+  if (inp) inp.onchange = function(){ cgSetName(inp.value.trim() || myName()); };
+  var host = document.querySelector('#cgHost');
+  if (host) host.onclick = function(){ hostingOpen = true; publishedCode = ''; lastPublish = 0; startWatch(); lobby(); };
+  send({ type: 'orList', game: 'frontline' });
+  listTimer = setInterval(function(){
+    if (!document.querySelector('#cgRooms')) { stopListPoll(); return; }
+    send({ type: 'orList', game: 'frontline' });
+  }, 8000);
+};
+function cgJoin(code){
+  stopListPoll();
+  lobby();
+  setTimeout(function(){
+    var inp = document.querySelector('#roomCode'), btn = document.querySelector('#joinRoom');
+    if (inp && btn) { inp.value = code; btn.click(); }
+  }, 60);
+}
+function startWatch(){
+  if (watchTimer) return;
+  watchTimer = setInterval(function(){
+    if (!hostingOpen) { clearInterval(watchTimer); watchTimer = null; return; }
+    var share = document.querySelector('#shareCode');
+    var inBattle = typeof stage !== 'undefined' && stage !== 'menu';
+    if (inBattle || !net) { // match started or host left: pull the listing
+      if (publishedCode) send({ type: 'orUnpublish', game: 'frontline' });
+      hostingOpen = false; publishedCode = '';
+      clearInterval(watchTimer); watchTimer = null;
+      return;
+    }
+    var code = share && share.value ? share.value.trim().toUpperCase() : '';
+    if (code && /^[A-HJ-NP-Z2-9]{8}$/.test(code)) {
+      var due = code !== publishedCode || Date.now() - lastPublish > 60000;
+      if (due) {
+        var rules = document.querySelector('#roomRules');
+        var mapSel = document.querySelector('#roomMap');
+        publishedCode = code;
+        send({ type: 'orPublish', game: 'frontline', code: code, host: myName(),
+          mode: rules ? (rules.value === 'competitive' ? 'Competitive' : 'Casual') : 'Casual',
+          note: mapSel && mapSel.selectedOptions && mapSel.selectedOptions[0] ? mapSel.selectedOptions[0].textContent : '' });
+      }
+    }
+  }, 900);
+}
+
+/* Add the OPEN MATCHES card to the Online HQ screen whenever it
+   renders (the game re-renders the screen per visit, so re-add). */
+setInterval(function(){
+  try {
+    var direct = document.querySelector('#hqDirect');
+    if (!direct || document.querySelector('#hqOpen')) return;
+    if (typeof hqAction !== 'function') return;
+    var cards = direct.closest ? (direct.closest('.hq-modecards') || direct.parentNode) : direct.parentNode;
+    var tmp = document.createElement('div');
+    tmp.innerHTML = hqAction('hqOpen', 'online', 'OPEN MATCHES', 'Public rooms — play with anyone');
+    var card = tmp.firstElementChild;
+    if (!card || !cards) return;
+    cards.appendChild(card);
+    card.addEventListener('click', function(){ try { hqRoute = 'online'; } catch (e) {} window.cgBrowser(); });
+  } catch (e) {}
+}, 700);
+})();
+</script>
 </body></html>
