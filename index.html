@@ -285,7 +285,7 @@ for(const x0 of [100,195,290,810,905,1000])for(let i=x0-18;i<=x0+18;i++)terrain[
 function makeUnits(){units=[];let ns=sizes();for(let t=0;t<2;t++)for(let i=0;i<ns[t];i++){let x=t===0?100+i*(ns[t]>3?65:95):1000-i*(ns[t]>3?65:95);if(mode==='challenge'&&t===1)x=drills[drill].x[i];let hp=mode==='challenge'&&t===1?drills[drill].hp:100;units.push({id:t*Math.max(3,ns[0])+i,t,i,name:mode==='challenge'&&t===1?'TARGET '+(i+1):((t===0?profile.names:['ASH','ROOK','FLINT'])[i]||'UNIT '+(i+1)),x,y:ground(x),vx:0,vy:0,hp,maxhp:hp,shield:false,face:t===0?1:-1,walk:0,hit:0,dead:false})}}
 function recordEvent(s){battleLog.unshift(s);battleLog=battleLog.slice(0,4)}
 function shotPreview(){if(!active||!human()||!['rifle','grenade','rocket','mortar','shotgun','impact'].includes(weapon))return null;let key=[weapon,angle,power,wind,active.x,active.y,...units.map(u=>[u.x,u.y,u.dead].join(':')),fortRevision].join('|');if(!previewCache||previewCache.key!==key)previewCache={key,q:trajectory(active,weapon,angle,power,true)};return previewCache.q}
-function notify(s){$('toast').textContent=s}function menu(){resetVisuals();stage='menu';active=null;projectiles=[];particles=[];texts=[];corpses=[];rings=[];generate(map);makeUnits();notify('Choose a battle to begin');$('overlay').classList.remove('hidden');$('menu').innerHTML=`<div class="eyebrow">RANAGAMES ORIGINAL · VERSION 70.0 · COMMAND HQ</div><h1>FRONTLINE<span>SQUAD WARFARE</span></h1><div class="profilebar"><span>LV ${1+Math.floor(profile.xp/100)}</span><span>${esc(profile.name)}</span><span>${rank()} · ${profile.rating} RP</span><span>${profile.wins} W / ${profile.losses} L</span></div><div class="field">SELECT OPERATION</div><div class="choices">${[['ai','SKIRMISH'],['local','LOCAL 2P'],['campaign','CAMPAIGN'],['ranked','AI RANKED'],['challenge','CHALLENGES'],['online','ONLINE']].map(([v,n])=>`<button data-mode="${v}" class="${mode===v?'sel':''}">${n}</button>`).join('')}</div>${mode==='campaign'?`<div class="field">OPERATIONS · ${profile.cleared}/${missions.length} COMPLETE</div><div class="choices">${missions.map((m,i)=>`<button data-mission="${i}" ${i>profile.cleared?'disabled':''} class="${mission===i?'sel':''}">${i+1}. ${m.name}</button>`).join('')}</div><p class="missiontext">${missions[mission].text}</p>`:mode==='challenge'?`<div class="field">MARKSMANSHIP & FIELD TRIALS</div><div class="choices">${drills.map((d,i)=>`<button data-drill="${i}" class="${drill===i?'sel':''}">${d.name}${profile.drillBest?.[i]?' · '+(profile.drillBest[i].medal||medalFor(profile.drillBest[i].turns,d.turns)):''}</button>`).join('')}</div><p class="missiontext">${drills[drill].desc}</p><p class="mini">Best: ${profile.drillBest?.[drill]?profile.drillBest[drill].turns+' turns · '+profile.drillBest[drill].seconds+'s':'Not completed'}</p>`:mode==='online'?'<p>Play private online matches directly with a friend. Create or join a room using an eight-character code. No server installation required.</p>':`<div class="field">BATTLEFIELD</div><div class="choices">${MAPS.map((n,i)=>`<button data-map="${i}" class="${map===i?'sel':''}" ${i===5&&!custom?'disabled':''}>${n}</button>`).join('')}</div><p class="mini">${map===6?'Raised earth berms interrupt direct fire. Lob explosives over cover.':map===7?'High ridges and uneven ground reward careful positioning.':'Destroy terrain, reposition and eliminate the enemy squad.'}</p><div class="field">AI DIFFICULTY</div><div class="choices">${[['easy','ROOKIE'],['normal','VETERAN'],['hard','ELITE']].map(([v,n])=>`<button data-diff="${v}" class="${difficulty===v?'sel':''}">${n}</button>`).join('')}</div>${['ai','local'].includes(mode)?`<div class="field">CUSTOM SQUADS & RULESET</div><div class="choices"><select id="size0" aria-label="Cobalt squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[0]===n?'selected':''} value="${n}">Cobalt ${n}</option>`).join('')}</select><select id="size1" aria-label="Ember squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[1]===n?'selected':''} value="${n}">Ember ${n}</option>`).join('')}</select><button id="classicToggle" class="${classicChoice?'sel':''}">${classicChoice?'CLASSIC: ON':'FULL ARSENAL'}</button></div>`:''}` }<button class="primary deploy" id="start">${mode==='online'?'ONLINE LOBBY':'DEPLOY SQUAD'}</button><div class="choices" style="margin-top:7px"><button id="customize">SQUAD & PROFILE</button><button id="editor">MAP CREATOR</button><button id="records">RECORDS</button></div>`;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;if(mode==='challenge')map=drills[drill].map;menu()});document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{generate(+b.dataset.map);makeUnits();menu()});document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{difficulty=b.dataset.diff;menu()});document.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{mission=+b.dataset.mission;menu()});document.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>{drill=+b.dataset.drill;map=drills[drill].map;menu()});for(let i=0;i<2;i++){let e=$('size'+i);if(e)e.onchange=()=>{squadChoice[i]=+e.value;menu()}}if($('classicToggle'))$('classicToggle').onclick=()=>{classicChoice=!classicChoice;menu()};$('start').onclick=mode==='online'?lobby:start;$('customize').onclick=customize;$('editor').onclick=editor;$('records').onclick=records;ui()}
+function notify(s){$('toast').textContent=s}function menu(){resetVisuals();stage='menu';active=null;projectiles=[];particles=[];texts=[];corpses=[];rings=[];generate(map);makeUnits();notify('Choose a battle to begin');$('overlay').classList.remove('hidden');$('menu').innerHTML=`<div class="eyebrow">RANAGAMES ORIGINAL · VERSION 71.0 · COMMAND HQ</div><h1>FRONTLINE<span>SQUAD WARFARE</span></h1><div class="profilebar"><span>LV ${1+Math.floor(profile.xp/100)}</span><span>${esc(profile.name)}</span><span>${rank()} · ${profile.rating} RP</span><span>${profile.wins} W / ${profile.losses} L</span></div><div class="field">SELECT OPERATION</div><div class="choices">${[['ai','SKIRMISH'],['local','LOCAL 2P'],['campaign','CAMPAIGN'],['ranked','AI RANKED'],['challenge','CHALLENGES'],['online','ONLINE']].map(([v,n])=>`<button data-mode="${v}" class="${mode===v?'sel':''}">${n}</button>`).join('')}</div>${mode==='campaign'?`<div class="field">OPERATIONS · ${profile.cleared}/${missions.length} COMPLETE</div><div class="choices">${missions.map((m,i)=>`<button data-mission="${i}" ${i>profile.cleared?'disabled':''} class="${mission===i?'sel':''}">${i+1}. ${m.name}</button>`).join('')}</div><p class="missiontext">${missions[mission].text}</p>`:mode==='challenge'?`<div class="field">MARKSMANSHIP & FIELD TRIALS</div><div class="choices">${drills.map((d,i)=>`<button data-drill="${i}" class="${drill===i?'sel':''}">${d.name}${profile.drillBest?.[i]?' · '+(profile.drillBest[i].medal||medalFor(profile.drillBest[i].turns,d.turns)):''}</button>`).join('')}</div><p class="missiontext">${drills[drill].desc}</p><p class="mini">Best: ${profile.drillBest?.[drill]?profile.drillBest[drill].turns+' turns · '+profile.drillBest[drill].seconds+'s':'Not completed'}</p>`:mode==='online'?'<p>Play private online matches directly with a friend. Create or join a room using an eight-character code. No server installation required.</p>':`<div class="field">BATTLEFIELD</div><div class="choices">${MAPS.map((n,i)=>`<button data-map="${i}" class="${map===i?'sel':''}" ${i===5&&!custom?'disabled':''}>${n}</button>`).join('')}</div><p class="mini">${map===6?'Raised earth berms interrupt direct fire. Lob explosives over cover.':map===7?'High ridges and uneven ground reward careful positioning.':'Destroy terrain, reposition and eliminate the enemy squad.'}</p><div class="field">AI DIFFICULTY</div><div class="choices">${[['easy','ROOKIE'],['normal','VETERAN'],['hard','ELITE']].map(([v,n])=>`<button data-diff="${v}" class="${difficulty===v?'sel':''}">${n}</button>`).join('')}</div>${['ai','local'].includes(mode)?`<div class="field">CUSTOM SQUADS & RULESET</div><div class="choices"><select id="size0" aria-label="Cobalt squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[0]===n?'selected':''} value="${n}">Cobalt ${n}</option>`).join('')}</select><select id="size1" aria-label="Ember squad size">${[1,2,3,4,5].map(n=>`<option ${squadChoice[1]===n?'selected':''} value="${n}">Ember ${n}</option>`).join('')}</select><button id="classicToggle" class="${classicChoice?'sel':''}">${classicChoice?'CLASSIC: ON':'FULL ARSENAL'}</button></div>`:''}` }<button class="primary deploy" id="start">${mode==='online'?'ONLINE LOBBY':'DEPLOY SQUAD'}</button><div class="choices" style="margin-top:7px"><button id="customize">SQUAD & PROFILE</button><button id="editor">MAP CREATOR</button><button id="records">RECORDS</button></div>`;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;if(mode==='challenge')map=drills[drill].map;menu()});document.querySelectorAll('[data-map]').forEach(b=>b.onclick=()=>{generate(+b.dataset.map);makeUnits();menu()});document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{difficulty=b.dataset.diff;menu()});document.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>{mission=+b.dataset.mission;menu()});document.querySelectorAll('[data-drill]').forEach(b=>b.onclick=()=>{drill=+b.dataset.drill;map=drills[drill].map;menu()});for(let i=0;i<2;i++){let e=$('size'+i);if(e)e.onchange=()=>{squadChoice[i]=+e.value;menu()}}if($('classicToggle'))$('classicToggle').onclick=()=>{classicChoice=!classicChoice;menu()};$('start').onclick=mode==='online'?lobby:start;$('customize').onclick=customize;$('editor').onclick=editor;$('records').onclick=records;ui()}
 function customize(){$('menu').innerHTML=`<div class="eyebrow">PERSONNEL</div><h2>Squad customization</h2><div class="field">COMMANDER NAME</div><input id="pname" maxlength="18" value="${esc(profile.name)}"><div class="field">SOLDIER CALLSIGNS</div><div class="choices">${profile.names.map((n,i)=>`<input id="nm${i}" maxlength="10" value="${esc(n)}" style="width:29%">`).join('')}</div><div class="field">UNIFORM</div><select id="skin">${['classic','forest','arctic','desert','midnight'].map((n,i)=>`<option ${profile.skin===n?'selected':''} ${i>0&&profile.xp<i*100?'disabled':''} value="${n}">${n.toUpperCase()}${i?' · '+i*100+' XP':''}</option>`).join('')}</select><div class="field">HEADGEAR · COSMETIC</div><select id="helmet">${['standard','recon','heavy','officer'].map((n,i)=>`<option value="${n}" ${(profile.helmet||'standard')===n?'selected':''} ${profile.xp<i*150?'disabled':''}>${n.toUpperCase()}${i?' · '+i*150+' XP':''}</option>`).join('')}</select><button class="primary" id="saveprofile">SAVE SQUAD</button><button class="secondary" id="back">BACK</button>`;$('saveprofile').onclick=()=>{profile.name=$('pname').value.trim()||'COMMANDER';profile.names=[0,1,2].map(i=>$('nm'+i).value.trim()||'UNIT '+(i+1));profile.skin=$('skin').value;profile.helmet=$('helmet').value;save('profile',profile);makeUnits();menu()};$('back').onclick=menu}
 function records(){$('menu').innerHTML=`<div class="eyebrow">SERVICE RECORD</div><h2>${rank()} · ${profile.rating} RP</h2><p>AI ranked rating is local to this device. Direct rooms are unranked. Hosted ranked is a separate service.</p><p>${profile.xp} XP · ${profile.wins} wins · ${profile.losses} losses · ${profile.cleared}/${missions.length} campaign missions</p><p>Service: ${profile.service?.kills||0} eliminations · ${profile.service?.headshots||0} headshot hits · ${profile.service?.shots?Math.round(100*profile.service.accurate/profile.service.shots):0}% attack accuracy</p><p>Qualifications: ${Object.keys(profile.drillBest||{}).length}/${drills.length}</p>${profile.history.slice(0,8).map(h=>`<p>${esc(h.mode)} · ${esc(h.result)} · ${h.rounds} rounds</p>`).join('')||'<p>No completed battles yet.</p>'}<button class="primary" id="back">BACK</button>`;$('back').onclick=menu}
 function editor(){let draft=custom?custom.slice():Array.from({length:W},(_,x)=>430+30*Math.sin(x/90));$('menu').innerHTML='<div class="eyebrow">FIELD ENGINEER</div><h2>Map creator</h2><p>Drag to shape terrain. Spawn platforms are leveled automatically.</p><div class="editor"><canvas id="editCanvas" width="550" height="310"></canvas></div><div class="choices"><button id="flat">FLAT</button><button id="hills">HILLS</button><button id="exportMap">EXPORT</button><button id="importMap">IMPORT</button></div><input id="mapFile" type="file" accept=".json" hidden><button class="primary" id="savemap">SAVE BATTLEFIELD</button><button class="secondary" id="back">BACK</button>';let ec=$('editCanvas'),e=ec.getContext('2d'),down=false;function draw(){e.fillStyle='#354f64';e.fillRect(0,0,550,310);e.fillStyle='#7e986e';e.beginPath();e.moveTo(0,310);for(let x=0;x<W;x+=2)e.lineTo(x/2,draft[x]/2);e.lineTo(550,310);e.fill();for(let x of [100,195,290,810,905,1000]){e.fillStyle=x<500?'#62d9ff':'#ff8c6d';e.fillRect(x/2-3,draft[x]/2-12,6,12)}}function paint(ev){let r=ec.getBoundingClientRect(),x=clamp(Math.round((ev.clientX-r.left)/r.width*W),0,W-1),y=clamp((ev.clientY-r.top)/r.height*H,220,535);for(let i=Math.max(0,x-35);i<Math.min(W,x+36);i++){let f=1-Math.abs(i-x)/36;draft[i]=draft[i]*(1-f)+y*f}draw()}ec.onpointerdown=ev=>{down=true;ec.setPointerCapture(ev.pointerId);paint(ev)};ec.onpointermove=ev=>{if(down)paint(ev)};ec.onpointerup=ec.onpointercancel=()=>down=false;$('flat').onclick=()=>{draft.fill(430);draw()};$('hills').onclick=()=>{draft=draft.map((_,x)=>430+55*Math.sin(x/95));draw()};$('exportMap').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(draft)],{type:'application/json'}));a.download='frontline-map.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('importMap').onclick=()=>$('mapFile').click();$('mapFile').onchange=async ev=>{try{let a=JSON.parse(await ev.target.files[0].text());if(!Array.isArray(a)||a.length!==W||a.some(x=>!Number.isFinite(x)))throw Error();draft=a.map(x=>clamp(x,220,535));draw()}catch{notify('Invalid map file')}};$('savemap').onclick=()=>{custom=draft.slice();save('map',custom);generate(5);makeUnits();menu()};$('back').onclick=menu;draw()}
@@ -1279,4 +1279,158 @@ $('hudMapToggle').onclick=()=>{let shown=$('hudMap').classList.toggle('show');$(
   setInterval(showResultLine, 1500); // keep the result line in place across HUD repaints
 })();
 </script>
-<script>/* Muse publish layer: no long-press/right-click menu except in text fields; no pinch-zoom or double-tap zoom gestures */document.addEventListener('contextmenu',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;e.preventDefault()});document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('gesturechange',function(e){e.preventDefault()});document.addEventListener('dblclick',function(e){e.preventDefault()});</script></body></html>
+<script>/* Muse publish layer: no long-press/right-click menu except in text fields; no pinch-zoom or double-tap zoom gestures */document.addEventListener('contextmenu',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;e.preventDefault()});document.addEventListener('gesturestart',function(e){e.preventDefault()});document.addEventListener('gesturechange',function(e){e.preventDefault()});document.addEventListener('dblclick',function(e){e.preventDefault()});</script><script>
+/* FRONTLINE AUDIO PACK (appended layer) — replaces the game's tiny
+   three-blip sound() with a full synthesized kit and adds a generative
+   music loop. No audio files: everything is WebAudio synthesis, so the
+   build stays a single file. The game's own call sites (fire, boom,
+   heal, shield, jump, construct, battle start) already call sound(type)
+   — this layer redefines that one global and reads the game's own
+   `muted` toggle and `weapon` selection. A light watcher adds the
+   stingers the game never calls: turn change, victory, defeat.
+   Music starts on the first touch/click (autoplay rules) and follows
+   the same Sound on/off toggle. */
+(function(){
+'use strict';
+var AC = null, master = null, musicGain = null, noiseBuf = null;
+var started = false, musicOn = false, step = 0, nextStepTime = 0, musicTimer = null;
+function isMuted(){ try { return !!muted; } catch (e) { return false; } }
+function ctx(){
+  if (AC) { if (AC.state === 'suspended') AC.resume(); return AC; }
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    var comp = AC.createDynamicsCompressor();
+    comp.threshold.value = -18; comp.ratio.value = 6;
+    master = AC.createGain(); master.gain.value = 0.55;
+    master.connect(comp); comp.connect(AC.destination);
+    musicGain = AC.createGain(); musicGain.gain.value = 0.0;
+    musicGain.connect(master);
+    noiseBuf = AC.createBuffer(1, Math.ceil(AC.sampleRate * 0.6), AC.sampleRate);
+    var d = noiseBuf.getChannelData(0), s = 1234567;
+    for (var i = 0; i < d.length; i++) { s = (s * 1103515245 + 12345) & 0x7fffffff; d[i] = (s / 0x40000000) - 1; }
+  } catch (e) { AC = null; }
+  return AC;
+}
+function env(g, t, peak, dur){
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+}
+function tone(type, f0, f1, t, dur, peak, dest){
+  var ac = ctx(); if (!ac) return;
+  var o = ac.createOscillator(), g = ac.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(Math.max(f0, 1), t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(f1, 1), t + dur);
+  env(g, t, peak, dur);
+  o.connect(g); g.connect(dest || master);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function noise(t, dur, peak, fFrom, fTo, dest){
+  var ac = ctx(); if (!ac) return;
+  var src = ac.createBufferSource(); src.buffer = noiseBuf;
+  src.playbackRate.value = 0.9 + Math.random() * 0.2;
+  var fl = ac.createBiquadFilter(); fl.type = 'lowpass';
+  fl.frequency.setValueAtTime(fFrom, t);
+  fl.frequency.exponentialRampToValueAtTime(Math.max(fTo, 10), t + dur);
+  var g = ac.createGain(); env(g, t, peak, dur);
+  src.connect(fl); fl.connect(g); g.connect(dest || master);
+  src.start(t); src.stop(t + dur + 0.05);
+}
+function weaponKind(){
+  try { return String(weapon || '').toLowerCase(); } catch (e) { return ''; }
+}
+var lastShotAt = 0;
+function playShot(){
+  var ac = ctx(); if (!ac) return;
+  var t = ac.currentTime;
+  if (t - lastShotAt < 0.03) return; // avoid machine-gun clipping pileups
+  lastShotAt = t;
+  var w = weaponKind();
+  if (w.indexOf('mortar') >= 0) { tone('sine', 220, 55, t, 0.28, 0.5); noise(t, 0.18, 0.25, 900, 200); }
+  else if (w.indexOf('rocket') >= 0 || w.indexOf('missile') >= 0) { noise(t, 0.4, 0.3, 5000, 300); tone('sawtooth', 300, 60, t, 0.35, 0.18); }
+  else if (w.indexOf('shotgun') >= 0) { noise(t, 0.16, 0.5, 3500, 300); tone('square', 160, 60, t, 0.12, 0.3); }
+  else if (w.indexOf('grenade') >= 0) { tone('sine', 300, 120, t, 0.15, 0.3); }
+  else { noise(t, 0.09, 0.32, 4200, 500); tone('square', 480, 140, t, 0.09, 0.16); }
+}
+function playBoom(){
+  var ac = ctx(); if (!ac) return;
+  var t = ac.currentTime;
+  tone('sine', 120, 30, t, 0.65, 0.85);        // sub thump
+  noise(t, 0.6, 0.6, 1600, 80);               // blast wash
+  noise(t + 0.02, 0.12, 0.2, 6000, 1200);     // crackle front
+  tone('sawtooth', 90, 34, t, 0.4, 0.12);     // grit
+}
+function playBlip(kind){
+  var ac = ctx(); if (!ac) return;
+  var t = ac.currentTime;
+  if (kind === 'win') { [523, 659, 784, 1046].forEach(function(f, i){ tone('triangle', f, f, t + i * 0.11, 0.22, 0.22); }); }
+  else if (kind === 'lose') { [392, 330, 262, 196].forEach(function(f, i){ tone('triangle', f, f * 0.98, t + i * 0.13, 0.26, 0.2); }); }
+  else if (kind === 'turn') { tone('sine', 660, 660, t, 0.06, 0.06); }
+  else { tone('triangle', 340, 240, t, 0.1, 0.12); } // 'start' — heal, shield, jump, construct, UI
+}
+var origSound = (typeof sound === 'function') ? sound : null;
+window.sound = function(type){
+  if (isMuted()) return;
+  if (!ctx()) { if (origSound) origSound(type); return; }
+  try {
+    if (type === 'boom') playBoom();
+    else if (type === 'shot') playShot();
+    else playBlip('start');
+  } catch (e) { if (origSound) { try { origSound(type); } catch (e2) {} } }
+};
+/* --- generative music: slow minor-key patrol loop --- */
+var BASS = [55, 0, 55, 0, 65.4, 0, 55, 0, 49, 0, 49, 0, 58.3, 0, 73.4, 0]; // A1 C2 A1 G1 A#1 D2
+var PADS = [[220, 261.6, 329.6], [174.6, 220, 261.6], [196, 246.9, 293.7], [146.8, 220, 261.6]]; // Am F G Dm-ish
+function scheduleStep(){
+  var ac = AC; if (!ac) return;
+  var spb = 0.46; // ~130bpm eighths, relaxed
+  while (nextStepTime < ac.currentTime + 0.12) {
+    var t = nextStepTime, s = step % 16, bar = Math.floor(step / 16) % 4;
+    if (!isMuted()) {
+      var b = BASS[s];
+      if (b) tone('triangle', b, b, t, 0.34, 0.16, musicGain);
+      if (s === 0) { var pad = PADS[bar]; for (var i = 0; i < pad.length; i++) tone('sine', pad[i], pad[i], t, spb * 15, 0.035, musicGain); }
+      if (s % 4 === 2) tone('sine', 1200 + Math.random() * 400, 900, t, 0.05, 0.008, musicGain); // distant radio tick
+    }
+    nextStepTime += spb; step++;
+  }
+}
+function startMusic(){
+  if (musicOn) return;
+  if (!ctx()) return;
+  musicOn = true;
+  musicGain.gain.setTargetAtTime(0.5, AC.currentTime, 1.2);
+  step = 0; nextStepTime = AC.currentTime + 0.06;
+  musicTimer = setInterval(scheduleStep, 40);
+}
+function firstGesture(){
+  if (started) return; started = true;
+  ctx(); startMusic();
+}
+document.addEventListener('pointerdown', firstGesture, { passive: true });
+document.addEventListener('keydown', firstGesture);
+/* --- stingers the game never calls: turn changes + match end --- */
+var lastTurn = null, endPlayed = false;
+setInterval(function(){
+  try {
+    if (typeof stage === 'undefined') return;
+    if (stage !== 'end') endPlayed = false;
+    if (stage === 'end' && !endPlayed && typeof winner !== 'undefined') {
+      endPlayed = true;
+      if (!isMuted() && ctx()) {
+        var local = (typeof mode !== 'undefined' && mode === 'local');
+        playBlip(local || winner === 0 ? 'win' : (winner === -1 ? 'win' : 'lose'));
+      }
+    }
+    if ((stage === 'aim' || stage === 'move') && typeof turn !== 'undefined' && lastTurn !== null && turn !== lastTurn) {
+      if (!isMuted() && ctx()) playBlip('turn');
+    }
+    if (typeof turn !== 'undefined') lastTurn = turn;
+  } catch (e) {}
+}, 450);
+window.__FL_AUDIO = { version: 'pack-1', ctx: function(){ return !!AC; }, music: function(){ return musicOn; } };
+})();
+</script>
+
+</body></html>
