@@ -1493,20 +1493,25 @@ window.__FL_AUDIO = { version: 'pack-4', ctx: function(){ return !!AC; }, music:
 
 
 <script>
-/* OPEN MATCHES (main build) — the public server browser over the
-   RanaGames server's or* listing family, added to the Online HQ
-   beside Quick Play / Ranked / Private Match. No account needed:
-   a display name kept on this device (prefilled from the signed-in
-   Frontline account when there is one). Hosting reuses the game's
-   own private-room flow (the room code is published to the board
-   while the host waits); joining drives the same flow with the
-   listed code. The listing heartbeat runs while the host waits and
-   stops the moment the match starts or the host backs out. */
+/* OPEN MATCHES (main build) v2 — the public server browser over the
+   RanaGames server's or* listing family, in the Online HQ beside
+   Quick Play / Ranked / Private Match. No account needed: a display
+   name kept on this device (prefilled from the signed-in Frontline
+   account when there is one). Hosting reuses the game's own
+   private-room flow; the room code is published to the board while
+   the host waits. v2 fixes the silent-delisting bug: the listing
+   lives on this layer's own socket, and phone browsers drop sockets
+   in the background — v1 never re-published after a reconnect, so
+   the room vanished from the board while the host kept waiting.
+   v2 re-publishes the moment its socket (re)opens, heartbeats every
+   20s, retries unacknowledged publishes, re-lists on tab-visible,
+   and adds a LIST IN OPEN MATCHES button to the normal private-room
+   waiting screen so a room made the usual way can be listed too. */
 (function(){
 'use strict';
 var CG_URL = window.FL_OM_URL || 'wss://kings-and-dice-server.onrender.com/';
 var ws = null, connecting = false, waiters = [];
-var hostingOpen = false, publishedCode = '', lastPublish = 0, watchTimer = null, listTimer = null;
+var hostingOpen = false, publishedCode = '', lastPublish = 0, publishAcked = true, watchTimer = null, listTimer = null;
 function cgName(){ try { return localStorage.getItem('frontline10_omname') || ''; } catch (e) { return ''; } }
 function cgSetName(v){ try { localStorage.setItem('frontline10_omname', v); } catch (e) {} }
 function myName(){ var n = cgName(); if (!n && typeof flUser !== 'undefined' && flUser && flUser.username) n = flUser.username; if (!n) { n = 'Player-' + Math.floor(1000 + Math.random() * 9000); cgSetName(n); } return n; }
@@ -1516,16 +1521,27 @@ function connect(cb){
   if (connecting) return;
   connecting = true;
   try { ws = new WebSocket(CG_URL); } catch (e) { connecting = false; flush(false); return; }
-  ws.onopen = function(){ connecting = false; flush(true); };
+  ws.onopen = function(){ connecting = false; flush(true); if (hostingOpen && publishedCode) publishNow(); };
   ws.onmessage = function(ev){ var m; try { m = JSON.parse(ev.data); } catch (e) { return; } handle(m); };
   ws.onclose = function(){ ws = null; connecting = false; flush(false); };
   ws.onerror = function(){ try { ws.close(); } catch (e) {} };
 }
 function flush(ok){ var w = waiters; waiters = []; w.forEach(function(cb){ try { cb(ok); } catch (e) {} }); }
 function send(obj){ connect(function(ok){ if (ok && ws) { try { ws.send(JSON.stringify(obj)); } catch (e) {} } }); }
+function publishNow(){
+  if (!publishedCode) return;
+  var rules = document.querySelector('#roomRules');
+  var mapSel = document.querySelector('#roomMap');
+  publishAcked = false;
+  send({ type: 'orPublish', game: 'frontline', code: publishedCode, host: myName(),
+    mode: rules ? (rules.value === 'competitive' ? 'Competitive' : 'Casual') : 'Casual',
+    note: mapSel && mapSel.selectedOptions && mapSel.selectedOptions[0] ? mapSel.selectedOptions[0].textContent : '' });
+}
 function handle(m){
   if (m.type === 'orRooms' && m.game === 'frontline') renderRooms(m.rooms || []);
-  if (m.type === 'orPublished') { lastPublish = Date.now(); var s = document.querySelector('#cgStatus'); if (s && hostingOpen) s.textContent = 'Your match is listed publicly — waiting for a player to join.'; }
+  if (m.type === 'orPublished') { lastPublish = Date.now(); publishAcked = true;
+    var s = document.querySelector('#cgStatus'); if (s && hostingOpen) s.textContent = 'Your match is listed publicly — waiting for a player to join.';
+    var b = document.querySelector('#omListBtn'); if (b && hostingOpen) { b.textContent = 'LISTED IN OPEN MATCHES ✓'; b.disabled = true; } }
   if (m.type === 'orError') { var s2 = document.querySelector('#cgStatus'); if (s2) s2.textContent = m.message || 'Server error.'; }
 }
 function stopListPoll(){ if (listTimer) { clearInterval(listTimer); listTimer = null; } }
@@ -1574,21 +1590,45 @@ function startWatch(){
       clearInterval(watchTimer); watchTimer = null;
       return;
     }
+    if (publishedCode && (!ws || ws.readyState !== 1)) publishNow(); // socket dropped: reconnect + re-list fast
     var code = share && share.value ? share.value.trim().toUpperCase() : '';
     if (code && /^[A-HJ-NP-Z2-9]{8}$/.test(code)) {
-      var due = code !== publishedCode || Date.now() - lastPublish > 60000;
-      if (due) {
-        var rules = document.querySelector('#roomRules');
-        var mapSel = document.querySelector('#roomMap');
-        publishedCode = code;
-        send({ type: 'orPublish', game: 'frontline', code: code, host: myName(),
-          mode: rules ? (rules.value === 'competitive' ? 'Competitive' : 'Casual') : 'Casual',
-          note: mapSel && mapSel.selectedOptions && mapSel.selectedOptions[0] ? mapSel.selectedOptions[0].textContent : '' });
-      }
+      if (code !== publishedCode) { publishedCode = code; publishNow(); }
+      else if (!publishAcked && Date.now() - lastPublish > 3000) publishNow();
+      else if (Date.now() - lastPublish > 20000) publishNow();
     }
   }, 900);
 }
-
+/* Coming back to the tab: phones drop sockets in the background, and
+   the server deletes a listing when its socket closes — so on return,
+   reconnect + re-publish (host) and refresh the board (browser). */
+document.addEventListener('visibilitychange', function(){
+  if (document.hidden) return;
+  if (hostingOpen && publishedCode) publishNow();
+  if (document.querySelector('#cgRooms')) send({ type: 'orList', game: 'frontline' });
+});
+/* LIST IN OPEN MATCHES button on the normal private-room waiting
+   screen: a room made the usual way is invisible to the board until
+   the host taps this. Same publish watcher as the open-match flow. */
+setInterval(function(){
+  try {
+    var shareRoom = document.querySelector('#shareRoom');
+    if (!shareRoom || shareRoom.classList.contains('hide')) return;
+    if (document.querySelector('#omListBtn')) return;
+    var share = document.querySelector('#shareCode');
+    if (!share || !share.value) return;
+    var b = document.createElement('button');
+    b.id = 'omListBtn'; b.className = 'primary'; b.style.marginTop = '8px';
+    b.textContent = hostingOpen ? 'LISTED IN OPEN MATCHES ✓' : 'LIST IN OPEN MATCHES';
+    b.disabled = !!hostingOpen;
+    b.onclick = function(){ hostingOpen = true; publishedCode = ''; lastPublish = 0; startWatch(); b.textContent = 'LISTING…'; };
+    shareRoom.appendChild(b);
+  } catch (e) {}
+}, 700);
+/* Debug/test handle. */
+window.__FL_OM = { state: function(){ return { hostingOpen: hostingOpen, publishedCode: publishedCode, socket: ws ? ws.readyState : -1 }; },
+  closeSocket: function(){ if (ws) { try { ws.close(); } catch (e) {} } },
+  republish: function(){ publishNow(); } };
 /* Add the OPEN MATCHES card to the Online HQ screen whenever it
    renders (the game re-renders the screen per visit, so re-add). */
 setInterval(function(){
@@ -1670,7 +1710,7 @@ setInterval(function(){
   // Version label: this build is 77.0.
   setInterval(function () {
     var m = document.getElementById('menu');
-    if (m && m.innerHTML.indexOf('VERSION 76.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 76.0', 'VERSION 77.0');
+    if (m && m.innerHTML.indexOf('VERSION 76.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 76.0', 'VERSION 78.0');
   }, 600);
 })();
 
