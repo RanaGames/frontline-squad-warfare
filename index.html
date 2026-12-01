@@ -1714,4 +1714,104 @@ setInterval(function(){
   }, 600);
 })();
 
-</script></body></html>
+</script><script>
+/* RECEIVER SMOOTHING (v79 layer) — online play sends a full state
+   snapshot every ~180ms and the receiver hard-replaces everything with
+   it, so on the enemy's turn their soldier, shells and aim arrow froze
+   between snapshots and teleported on each one (the "jitter"). This
+   layer wraps applySnapshot: on the receiving side it rewinds units to
+   their last rendered position and eases them to the snapshot position
+   every frame, dead-reckons shells with the game's own ballistics
+   between snapshots, and eases the aim arrow. It never runs on the
+   turn owner's side, so the player in control feels no lag, and it
+   changes no game state — positions only, on the watching screen. */
+(function(){
+'use strict';
+var unitT = new Map();   // unit id -> {tx, ty} snapshot target
+var projAnchor = [];     // per projectiles index: {x, y} last snapshot pos
+var aimT = null;         // {ta, tp}
+var lastT = 0;
+
+function receiverSide(){
+  try { return mode === 'online' && !!net && turn !== net.seat; }
+  catch (e) { return false; }
+}
+
+var coreApply = applySnapshot;
+applySnapshot = function(v){
+  var preU = new Map(), preP = [];
+  try {
+    for (var i = 0; i < units.length; i++) { var u = units[i]; if (u && u.id != null) preU.set(u.id, {x: u.x, y: u.y}); }
+    for (var j = 0; j < projectiles.length; j++) { var p = projectiles[j]; preP.push({x: p.x, y: p.y}); }
+  } catch (e) {}
+  var preAngle = null, prePower = null;
+  try { preAngle = angle; prePower = power; } catch (e) {}
+  coreApply(v);
+  try {
+    if (!receiverSide()) { unitT.clear(); projAnchor = []; aimT = null; return; }
+    for (var i2 = 0; i2 < units.length; i2++) {
+      var nu = units[i2], pre = preU.get(nu.id);
+      if (pre && !nu.dead) {
+        var d = Math.hypot(nu.x - pre.x, nu.y - pre.y);
+        if (d > 1.5 && d < 300) { unitT.set(nu.id, {tx: nu.x, ty: nu.y}); nu.x = pre.x; nu.y = pre.y; }
+        else unitT.delete(nu.id);
+      } else unitT.delete(nu.id);
+    }
+    projAnchor = [];
+    for (var j2 = 0; j2 < projectiles.length; j2++) {
+      var np = projectiles[j2], pp = preP[j2];
+      if (pp) {
+        var dp = Math.hypot(np.x - pp.x, np.y - pp.y);
+        if (dp > 1.5 && dp < 12) { np.x = pp.x; np.y = pp.y; }  // tiny drift: keep the smooth local flight
+      }
+      projAnchor.push({x: np.x, y: np.y});
+    }
+    if (preAngle !== null && stage === 'aim') { aimT = {ta: angle, tp: power}; angle = preAngle; power = prePower; }
+    else aimT = null;
+  } catch (e) {}
+};
+
+function tick(now){
+  requestAnimationFrame(tick);
+  var dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0.016;
+  lastT = now;
+  if (!receiverSide()) { if (unitT.size || aimT) { unitT.clear(); aimT = null; } return; }
+  var a = 1 - Math.exp(-dt * 13);
+  try {
+    for (var i = 0; i < units.length; i++) {
+      var u = units[i], g = unitT.get(u.id);
+      if (!g) continue;
+      u.x += (g.tx - u.x) * a; u.y += (g.ty - u.y) * a;
+      if (Math.hypot(g.tx - u.x, g.ty - u.y) < 0.5) { u.x = g.tx; u.y = g.ty; unitT.delete(u.id); }
+    }
+    // Shells: fly them locally with the game's own ballistics (same
+    // integrator update() uses, minus collisions — the sender resolves
+    // those and the next snapshot removes or corrects the shell).
+    for (var j = 0; j < projectiles.length; j++) {
+      var p = projectiles[j];
+      var hitscan = (p.w === 'rifle' || p.w === 'shotgun');
+      p.vx += (hitscan ? 0 : wind * .45) * dt;
+      p.vy += (hitscan ? 0 : (p.w === 'rocket' ? G * .23 : G)) * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+    }
+    if (aimT) {
+      angle += (aimT.ta - angle) * a; power += (aimT.tp - power) * a;
+      if (Math.abs(aimT.ta - angle) < 0.05 && Math.abs(aimT.tp - power) < 0.2) aimT = null;
+    }
+  } catch (e) {}
+}
+requestAnimationFrame(tick);
+
+// Version label: this build is 79.0.
+setInterval(function(){
+  var m = document.getElementById('menu');
+  if (!m) return;
+  if (m.innerHTML.indexOf('VERSION 78.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 78.0', 'VERSION 79.0');
+  else if (m.innerHTML.indexOf('VERSION 76.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 76.0', 'VERSION 79.0');
+}, 600);
+
+window.__FL_SMOOTH = { targets: function(){ return unitT.size; } };
+})();
+</script>
+
+</body></html>
