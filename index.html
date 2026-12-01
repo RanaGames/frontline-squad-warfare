@@ -1814,4 +1814,139 @@ window.__FL_SMOOTH = { targets: function(){ return unitT.size; } };
 })();
 </script>
 
+<script>
+/* SOLDIER SWITCHING (v80 layer) — a turn used to belong to whichever
+   soldier the rotation (indices[]) picked, with no say for the player.
+   This layer lets the player freely hand the turn to another living
+   soldier on their team, in EVERY mode: a SWITCH button in the fire
+   panel (its label names the soldier you would switch to) or the Tab
+   key, as many times as they like during the turn. Firing, deploying a
+   tool or passing all move the stage out of 'aim', so the switch locks
+   itself the moment the turn is used — it can never refund or replay an
+   action. The move budget and the turn clock are shared and keep
+   running across a switch; only the aim resets, to the team's default.
+   The rotation pointer follows the choice, so next turn the rotation
+   continues from the soldier you picked. Casual online rides the normal
+   snapshot flow (activeId and indices are already in every snapshot).
+   Ranked online is server-authoritative, so there the switch is sent
+   as a ranked action (same channel as fire/jump/skip) and applied by
+   the authority; the matching 'switch' handler is wrapped into
+   window.authority below for when the ranked service is installed —
+   its prototype backend is not deployed yet, so ranked matches
+   themselves still cannot run in the standalone build. */
+(function(){
+'use strict';
+
+function canSwitch(){
+  try {
+    if (stage !== 'aim' || !active || active.dead) return false;
+    if (!human()) return false;
+    return live(turn).length > 1;
+  } catch (e) { return false; }
+}
+
+function nextSoldier(){
+  var list = live(turn).slice().sort(function(a, b){ return a.i - b.i; });
+  var k = list.indexOf(active);
+  if (k < 0) return list[0] || null;
+  return list[(k + 1) % list.length] || null;
+}
+
+function doSwitch(){
+  if (!canSwitch()) return false;
+  var u = nextSoldier();
+  if (!u || u === active) return false;
+  // Ranked online: the authority owns the state — send the switch as a
+  // ranked action (with the target soldier) and let the authoritative
+  // state come back, exactly like fire/jump/skip. No local mutation.
+  try {
+    if (typeof net !== 'undefined' && net && net.ranked) {
+      rankRequest('action', { match: net.match, action: 'switch', to: u.id })
+        .catch(function(e){ try { notify(e.message); } catch (e2) {} });
+      return true;
+    }
+  } catch (e) { return false; }
+  active = u;
+  indices[turn] = u.i;
+  angle = turn === 0 ? -24 : -156;
+  power = 70;
+  keys = {};
+  try { notify(teams[turn] + ' \u2022 ' + u.name); } catch (e) {}
+  try { sound('start'); } catch (e) {}
+  try { ui(); } catch (e) {}
+  return true;
+}
+
+// Ranked authority side: teach the server sim the 'switch' action, with
+// the same legality checks its fire/jump/skip handlers use. Only exists
+// in ?authority contexts (the hosted ranked worker), never in normal play.
+try {
+  if (window.authority && typeof window.authority.act === 'function') {
+    var coreAct = window.authority.act;
+    window.authority.act = function(seat, a){
+      if (a && a.action === 'switch') {
+        if (stage !== 'aim' || turn !== seat) return false;
+        var u = null;
+        for (var i = 0; i < units.length; i++) { if (units[i].id === a.to) { u = units[i]; break; } }
+        if (!u || u.dead || u.t !== seat || u === active) return false;
+        active = u;
+        indices[seat] = u.i;
+        angle = seat === 0 ? -24 : -156;
+        power = 70;
+        return true;
+      }
+      return coreAct(seat, a);
+    };
+  }
+} catch (e) {}
+
+// Button in the fire panel, next to PASS TURN.
+var btn = document.createElement('button');
+btn.id = 'flSwitch';
+btn.className = 'minibtn';
+btn.type = 'button';
+btn.textContent = 'SWITCH';
+btn.style.display = 'none';
+btn.addEventListener('click', function(){ doSwitch(); btn.blur(); });
+var panel = document.querySelector('.firepanel');
+if (panel) {
+  var skip = document.getElementById('skip');
+  if (skip) panel.insertBefore(btn, skip); else panel.appendChild(btn);
+}
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Tab' && canSwitch()) { e.preventDefault(); doSwitch(); }
+});
+
+// Keep the button's visibility and label honest.
+setInterval(function(){
+  var ok = canSwitch();
+  btn.style.display = ok ? '' : 'none';
+  if (ok) {
+    var u = nextSoldier();
+    btn.textContent = u ? ('SWITCH \u2192 ' + u.name) : 'SWITCH';
+  }
+}, 200);
+
+// Version label: this build is 80.0. The HQ home screen stamps its own
+// .hq-version element ('V70.0 / COMMAND HQ' in its template) — that is
+// the label players actually see, so stamp it too, not just the base
+// menu template's eyebrow.
+setInterval(function(){
+  var m = document.getElementById('menu');
+  if (m) {
+    if (m.innerHTML.indexOf('VERSION 79.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 79.0', 'VERSION 80.0');
+    else if (m.innerHTML.indexOf('VERSION 78.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 78.0', 'VERSION 80.0');
+    else if (m.innerHTML.indexOf('VERSION 76.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 76.0', 'VERSION 80.0');
+  }
+  var vs = document.querySelectorAll('.hq-version');
+  for (var i = 0; i < vs.length; i++) {
+    if (vs[i].textContent.indexOf('COMMAND HQ') !== -1 && vs[i].textContent !== 'V80.0 / COMMAND HQ') vs[i].textContent = 'V80.0 / COMMAND HQ';
+  }
+}, 600);
+
+window.__FL_SWITCH = { switch: doSwitch, can: canSwitch, next: nextSoldier };
+})();
+</script>
+
 </body></html>
