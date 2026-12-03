@@ -1412,7 +1412,7 @@ function startTrack(){
   if (battleHold) return;
   if (track) { if (track.paused) { var r = track.play(); if (r && r.catch) r.catch(function(){}); } return; }
   try {
-    track = new Audio('music/staircases-move-remix.mp3');
+    track = new Audio('music/raw-kevin-macleod.mp3');
     track.loop = true; track.volume = 0.5; track.preload = 'auto';
     track.addEventListener('error', function(){ trackFailed = true; track = null; startMusic(); }, true);
     var pr = track.play(); if (pr && pr.catch) pr.catch(function(){});
@@ -1935,17 +1935,47 @@ setInterval(function(){
 setInterval(function(){
   var m = document.getElementById('menu');
   if (m) {
-    if (m.innerHTML.indexOf('VERSION 79.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 79.0', 'VERSION 80.0');
-    else if (m.innerHTML.indexOf('VERSION 78.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 78.0', 'VERSION 80.0');
-    else if (m.innerHTML.indexOf('VERSION 76.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 76.0', 'VERSION 80.0');
+    if (m.innerHTML.indexOf('VERSION 79.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 79.0', 'VERSION 81.0');
+    else if (m.innerHTML.indexOf('VERSION 78.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 78.0', 'VERSION 81.0');
+    else if (m.innerHTML.indexOf('VERSION 76.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 76.0', 'VERSION 81.0');
   }
   var vs = document.querySelectorAll('.hq-version');
   for (var i = 0; i < vs.length; i++) {
-    if (vs[i].textContent.indexOf('COMMAND HQ') !== -1 && vs[i].textContent !== 'V80.0 / COMMAND HQ') vs[i].textContent = 'V80.0 / COMMAND HQ';
+    if (vs[i].textContent.indexOf('COMMAND HQ') !== -1 && vs[i].textContent !== 'V81.0 / COMMAND HQ') vs[i].textContent = 'V81.0 / COMMAND HQ';
   }
 }, 600);
 
 window.__FL_SWITCH = { switch: doSwitch, can: canSwitch, next: nextSoldier };
+})();
+</script>
+
+<script>
+/* MENU MUSIC CREDIT (v81 layer) — the menu soundtrack is no longer the
+   player's own track: it is "Raw" by Kevin MacLeod (incompetech.com),
+   an early-2000s-style punk/rock instrumental released under Creative
+   Commons BY 4.0. That licence is free to use, including commercially,
+   as long as the attribution stays visible — this layer keeps the
+   credit line under the version stamp on the Command HQ home screen
+   (the HQ render rebuilds #menu, so the keeper re-inserts it, same
+   pattern as the version stamp). The track file itself is swapped in
+   the base startTrack() path: music/raw-kevin-macleod.mp3. */
+(function(){
+'use strict';
+var CREDIT = 'Menu music: \u201CRaw\u201D by Kevin MacLeod (incompetech.com) \u00B7 CC BY 4.0';
+function ensure(){
+  var stamps = document.querySelectorAll('.hq-version');
+  for (var i = 0; i < stamps.length; i++) {
+    var st = stamps[i], next = st.nextElementSibling;
+    if (next && next.className === 'hq-music-credit') { if (next.textContent !== CREDIT) next.textContent = CREDIT; continue; }
+    var d = document.createElement('div');
+    d.className = 'hq-music-credit';
+    d.textContent = CREDIT;
+    d.style.cssText = 'margin-top:4px;font-size:10px;letter-spacing:.08em;opacity:.55;text-align:inherit;';
+    st.parentNode.insertBefore(d, st.nextSibling);
+  }
+}
+setInterval(ensure, 600);
+window.__FL_MUSIC81 = { credit: CREDIT };
 })();
 </script>
 
