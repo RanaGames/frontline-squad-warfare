@@ -1935,13 +1935,13 @@ setInterval(function(){
 setInterval(function(){
   var m = document.getElementById('menu');
   if (m) {
-    if (m.innerHTML.indexOf('VERSION 79.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 79.0', 'VERSION 83.0');
-    else if (m.innerHTML.indexOf('VERSION 78.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 78.0', 'VERSION 83.0');
-    else if (m.innerHTML.indexOf('VERSION 76.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 76.0', 'VERSION 83.0');
+    if (m.innerHTML.indexOf('VERSION 79.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 79.0', 'VERSION 84.0');
+    else if (m.innerHTML.indexOf('VERSION 78.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 78.0', 'VERSION 84.0');
+    else if (m.innerHTML.indexOf('VERSION 76.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 76.0', 'VERSION 84.0');
   }
   var vs = document.querySelectorAll('.hq-version');
   for (var i = 0; i < vs.length; i++) {
-    if (vs[i].textContent.indexOf('COMMAND HQ') !== -1 && vs[i].textContent !== 'V83.0 / COMMAND HQ') vs[i].textContent = 'V83.0 / COMMAND HQ';
+    if (vs[i].textContent.indexOf('COMMAND HQ') !== -1 && vs[i].textContent !== 'V84.0 / COMMAND HQ') vs[i].textContent = 'V84.0 / COMMAND HQ';
   }
 }, 600);
 
@@ -2645,6 +2645,524 @@ window.__FL_PACK83 = {
     var deg = function(f){ return Math.round(f.armAngle * 180 / Math.PI); };
     return { idle: baked.scout.idle.map(deg), walk: baked.scout.walk.map(deg), aim: deg(baked.scout.aimArm), recoil: deg(baked.scout.recoil) };
   }
+};
+})();
+</script>
+
+<script>
+/* PREMIUM 3D PACK V2 (v84 layer) — the supplied FRONTLINE Premium
+   procedural GLB pack, integrated through the game's existing mesh
+   pipeline exactly like the v83 pack, one tier up:
+   - The pack files (texture-stripped: this renderer is flat-colour, so
+     the embedded grain textures are dead weight) ship as sibling files
+     under models/ and are fetched + baked at runtime. If a model is
+     missing or fails, the v83 pack renderer underneath takes over for
+     that piece, and below that the original renderers — the game never
+     depends on this layer.
+   - Soldiers: commander for each squad's first unit (u.i === 0),
+     engineer/medic by role, scout otherwise; blue/red palettes from
+     one geometry (the team files are identical geometry — only the
+     accent material differs). Clips connected to game states: ready
+     (aim stance) standing, idle in menus, walk, JUMP for airborne,
+     recoil on firing, KICK clip for the kick, THROW clip for grenades;
+     the active soldier's arm + weapon still rotate to the real aim
+     angle around the shoulder pivot, weapons seated at weapon_socket.
+   - Weapons: every weapon now has its real model (rifle, shotgun,
+     launcher, mortar, grenade, medkit, shield).
+   - Projectiles: rocket/mortar/tracer/pellet/grenade models drawn
+     over the original shell dots (trails remain as exhaust), rotated
+     to the velocity vector — purely cosmetic, sim untouched.
+   - Forts: premium bunker blocks (concrete/roof) and sandbags, same
+     block mapping + crack/HP overlay as v83.
+   - Built face lists are CACHED (soldiers by pose state, forts by
+     block state) — the premium meshes run ~10k faces, so static
+     soldiers cost nothing per frame. Performance mode and the ranked
+     authority context bypass this layer entirely. */
+(function(){
+'use strict';
+var SCALE = 33;
+var MODEL_BASE = 'models/';
+
+/* Frontline pack baker — pure math, no DOM. Parses GLB 2.0 (positions +
+   material colours only; the pack has no textures/skins), samples the
+   embedded node-rotation clips, and bakes face lists in the game's mesh
+   format ({p:[[x,y,z],...], c:paletteIndex}) in game-local space:
+   origin at the feet, +x facing, up = -y, +z toward the camera.
+   Faces are stored in FACING-RIGHT space; mirrored copies are baked too.
+   Every bake frame also records the weapon socket position and the
+   near-arm direction so weapons can be attached at draw time. */
+
+function parseGLB(buf) {
+  const dv = new DataView(buf);
+  if (dv.getUint32(0, true) !== 0x46546c67) throw new Error('not a GLB');
+  const jsonLen = dv.getUint32(12, true);
+  const json = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jsonLen)).replace(/[\u0000\s]+$/, ''));
+  let bin = null;
+  let off = 20 + jsonLen;
+  if (off < buf.byteLength) {
+    const binLen = dv.getUint32(off, true);
+    bin = new Uint8Array(buf, off + 8, binLen);
+  }
+  return { json, bin };
+}
+function accessorData(gltf, idx) {
+  const acc = gltf.json.accessors[idx];
+  const bv = gltf.json.bufferViews[acc.bufferView];
+  const start = (bv.byteOffset || 0) + (acc.byteOffset || 0);
+  const n = acc.count;
+  const comps = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }[acc.type];
+  if (acc.componentType === 5126) return new Float32Array(gltf.bin.buffer, gltf.bin.byteOffset + start, n * comps);
+  if (acc.componentType === 5123) return new Uint16Array(gltf.bin.buffer, gltf.bin.byteOffset + start, n * comps);
+  if (acc.componentType === 5125) return new Uint32Array(gltf.bin.buffer, gltf.bin.byteOffset + start, n * comps);
+  if (acc.componentType === 5121) return new Uint8Array(gltf.bin.buffer, gltf.bin.byteOffset + start, n * comps);
+  throw new Error('accessor componentType ' + acc.componentType);
+}
+
+/* --- small mat4 / quat helpers (column-major like glTF) --- */
+function mIdent() { return [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]; }
+function mMul(a, b) { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k*4+r] * b[c*4+k]; o[c*4+r] = s; } return o; }
+function mFromTRS(t, q, s) {
+  const [x,y,z,w] = q, [sx,sy,sz] = s;
+  const x2=x+x,y2=y+y,z2=z+z, xx=x*x2,xy=x*y2,xz=x*z2, yy=y*y2,yz=y*z2,zz=z*z2, wx=w*x2,wy=w*y2,wz=w*z2;
+  return [ (1-(yy+zz))*sx,(xy+wz)*sx,(xz-wy)*sx,0, (xy-wz)*sy,(1-(xx+zz))*sy,(yz+wx)*sy,0, (xz+wy)*sz,(yz-wx)*sz,(1-(xx+yy))*sz,0, t[0],t[1],t[2],1 ];
+}
+function mApply(m, p) { const [x,y,z] = p; return [ m[0]*x+m[4]*y+m[8]*z+m[12], m[1]*x+m[5]*y+m[9]*z+m[13], m[2]*x+m[6]*y+m[10]*z+m[14] ]; }
+function qSlerp(a, b, t) {
+  let d = a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3];
+  let bb = b; if (d < 0) { bb = b.map(v => -v); d = -d; }
+  if (d > 0.9995) return a.map((v,i) => v + (bb[i]-v)*t);
+  const th = Math.acos(Math.min(1, d)), s = Math.sin(th);
+  const wa = Math.sin((1-t)*th)/s, wb = Math.sin(t*th)/s;
+  return a.map((v,i) => wa*v + wb*bb[i]);
+}
+function sampleClip(gltf, anim, time) {
+  // returns Map nodeIndex -> quaternion at `time` (rotation channels only)
+  const out = new Map();
+  for (const ch of anim.channels) {
+    if (ch.target.path !== 'rotation') continue;
+    const smp = anim.samplers[ch.sampler];
+    const times = accessorData(gltf, smp.input);
+    const vals = accessorData(gltf, smp.output);
+    const dur = times[times.length - 1];
+    let t = dur > 0 ? ((time % dur) + dur) % dur : 0;
+    let i = 0;
+    while (i < times.length - 2 && times[i+1] < t) i++;
+    const t0 = times[i], t1 = times[i+1];
+    const f = t1 > t0 ? (t - t0) / (t1 - t0) : 0;
+    const qa = [vals[i*4], vals[i*4+1], vals[i*4+2], vals[i*4+3]];
+    const qb = [vals[(i+1)*4], vals[(i+1)*4+1], vals[(i+1)*4+2], vals[(i+1)*4+3]];
+    out.set(ch.target.node, qSlerp(qa, qb, f));
+  }
+  return out;
+}
+function nodeWorlds(gltf, rotOverrides) {
+  const worlds = new Map();
+  const nodes = gltf.json.nodes;
+  function walk(idx, parent) {
+    const n = nodes[idx];
+    let local;
+    if (n.matrix) local = n.matrix.slice();
+    else {
+      const q = (rotOverrides && rotOverrides.get(idx)) || n.rotation || [0,0,0,1];
+      local = mFromTRS(n.translation || [0,0,0], q, n.scale || [1,1,1]);
+    }
+    const world = parent ? mMul(parent, local) : local;
+    worlds.set(idx, world);
+    (n.children || []).forEach(c => walk(c, world));
+  }
+  (gltf.json.scenes[gltf.json.scene || 0].nodes || []).forEach(r => walk(r, null));
+  return worlds;
+}
+function hexOf(f) {
+  // glTF baseColorFactor is LINEAR colour; the game's mesh palette is
+  // sRGB hex — convert (linear -> sRGB) or the models render ~2x dark.
+  const c = f.slice(0, 3).map(v => {
+    const s = v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+    return Math.max(0, Math.min(255, Math.round(s * 255)));
+  });
+  return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+}
+
+/* Bake one pose. opts: { exclude:Set(nodeIdx), only:Set(nodeIdx)|null,
+   origin:[x,y,z] subtract in GLB space after transform, scale:px per metre }
+   Returns { faces:[{p,c}], nodes:Map(idx->worldPosGLB) } */
+function bakePose(gltf, rotOverrides, opts) {
+  const S = opts.scale;
+  const worlds = nodeWorlds(gltf, rotOverrides);
+  const palette = opts.palette;
+  const faces = [];
+  const nodes = gltf.json.nodes;
+  for (let ni = 0; ni < nodes.length; ni++) {
+    const n = nodes[ni];
+    if (n.mesh === undefined) continue;
+    if (opts.exclude && opts.exclude.has(ni)) continue;
+    if (opts.only && !opts.only.has(ni)) continue;
+    const world = worlds.get(ni);
+    const mesh = gltf.json.meshes[n.mesh];
+    for (const prim of mesh.primitives) {
+      const pos = accessorData(gltf, prim.attributes.POSITION);
+      const idx = prim.indices !== undefined ? accessorData(gltf, prim.indices) : null;
+      const mat = gltf.json.materials && gltf.json.materials[prim.material || 0];
+      const col = hexOf((mat && mat.pbrMetallicRoughness && mat.pbrMetallicRoughness.baseColorFactor) || [1,1,1,1]);
+      // palette is indexed by material index when the caller passes the
+      // material table; otherwise fall back to encounter order.
+      let ci;
+      if (opts.paletteByMaterial) ci = prim.material || 0;
+      else { ci = palette.indexOf(col); if (ci < 0) { palette.push(col); ci = palette.length - 1; } }
+      const count = idx ? idx.length : pos.length / 3;
+      const gp = i => {
+        const w = mApply(world, [pos[i*3], pos[i*3+1], pos[i*3+2]]);
+        const ox = opts.origin ? opts.origin[0] : 0, oy = opts.origin ? opts.origin[1] : 0, oz = opts.origin ? opts.origin[2] : 0;
+        // GLB (x fwd, y up, z cam) -> game (x fwd, y DOWN-up, z cam), scaled
+        return [ (w[0]-ox) * S, -(w[1]-oy) * S, (w[2]-oz) * S ];
+      };
+      for (let f = 0; f + 2 < count; f += 3) {
+        const i0 = idx ? idx[f] : f, i1 = idx ? idx[f+1] : f+1, i2 = idx ? idx[f+2] : f+2;
+        // y-flip reverses winding: emit reversed so drawMesh normals stay true
+        faces.push({ p: [gp(i0), gp(i2), gp(i1)], c: ci });
+      }
+    }
+  }
+  const nodePos = new Map();
+  worlds.forEach((w, idx) => nodePos.set(idx, [w[12], w[13], w[14]]));
+  return { faces, nodePos };
+}
+function findNode(gltf, name) { return gltf.json.nodes.findIndex(n => n.name === name); }
+function subtree(gltf, rootIdx) {
+  const set = new Set();
+  (function rec(i) { set.add(i); (gltf.json.nodes[i].children || []).forEach(rec); })(rootIdx);
+  return set;
+}
+function mirrorFaces(faces) {
+  return faces.map(f => ({ p: f.p.map(pt => [-pt[0], pt[1], pt[2]]).reverse(), c: f.c }));
+}
+function clipByName(gltf, name) { return (gltf.json.animations || []).find(a => a.name === name); }
+function clipDuration(gltf, anim) {
+  let d = 0;
+  for (const smp of anim.samplers) { const t = accessorData(gltf, smp.input); d = Math.max(d, t[t.length-1]); }
+  return d;
+}
+
+
+function srgbHex(factor){
+  return hexOf(factor.concat([1]).slice(0, 4));
+}
+function flatOf(faces){
+  var out = [];
+  for (var i = 0; i < faces.length; i++) {
+    var f = faces[i];
+    out.push(f.c);
+    for (var j = 0; j < 3; j++) for (var k = 0; k < 3; k++) out.push(Math.round(f.p[j][k] * 100) / 100);
+  }
+  return out;
+}
+function nodeGame(nodePos, idx, S){
+  var p = nodePos.get(idx);
+  return p ? [p[0] * S, -p[1] * S, p[2] * S] : [0, 0, 0];
+}
+function frameOf(g, rot, exclude, only, refs){
+  var b = bakePose(g, rot, { scale: SCALE, palette: [], paletteByMaterial: true, exclude: exclude || null, only: only || null });
+  var sh = nodeGame(b.nodePos, refs.shoulder, SCALE), hd = nodeGame(b.nodePos, refs.hand, SCALE);
+  return { flat: flatOf(b.faces), socket: nodeGame(b.nodePos, refs.socket, SCALE), shoulder: sh, armAngle: Math.atan2(hd[1] - sh[1], hd[0] - sh[0]) };
+}
+function lighten(hex, amt){
+  var n = parseInt(hex.slice(1), 16);
+  var r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+  r = Math.round(r + (255 - r) * amt); g = Math.round(g + (255 - g) * amt); b = Math.round(b + (255 - b) * amt);
+  return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+function palettesOf(g){
+  var pal = g.json.materials.map(function(m){ return hexOf((m.pbrMetallicRoughness || {}).baseColorFactor || [1,1,1,1]); });
+  var teamIdx = g.json.materials.findIndex(function(m){ return m.name === 'blue'; });
+  var palRed = pal.slice();
+  if (teamIdx >= 0) palRed[teamIdx] = srgbHex([0.9, 0.11, 0.09]);
+  return { palTeam: [pal, palRed], palHit: [pal.map(function(c){ return lighten(c, 0.55); }), palRed.map(function(c){ return lighten(c, 0.55); })] };
+}
+function bakeSoldierClass(g){
+  var refs = { shoulder: findNode(g, 'shoulder_near'), hand: findNode(g, 'hand_near'), socket: findNode(g, 'weapon_socket') };
+  var idle = clipByName(g, 'idle'), walk = clipByName(g, 'walk'), aim = clipByName(g, 'aim'), rec = clipByName(g, 'recoil'),
+      jump = clipByName(g, 'jump'), kick = clipByName(g, 'kick'), thr = clipByName(g, 'throw');
+  var set = { ready: [], idle: [], walk: [], kick: [] };
+  [0, 0.5].forEach(function(t){ set.ready.push(frameOf(g, sampleClip(g, aim, t), null, null, refs)); });
+  [0, 0.75].forEach(function(t){ set.idle.push(frameOf(g, sampleClip(g, idle, t), null, null, refs)); });
+  [0, 0.25, 0.5, 0.75].forEach(function(t){ set.walk.push(frameOf(g, sampleClip(g, walk, t * clipDuration(g, walk)), null, null, refs)); });
+  [0.2, 0.45].forEach(function(t){ set.kick.push(frameOf(g, sampleClip(g, kick, t), null, null, refs)); });
+  set.jump = frameOf(g, sampleClip(g, jump, 0.3), null, null, refs);
+  set.recoil = frameOf(g, sampleClip(g, rec, 0.12), null, null, refs);
+  set.throwF = frameOf(g, sampleClip(g, thr, 0.3), null, null, refs);
+  var aimRot = sampleClip(g, aim, clipDuration(g, aim));
+  var armSet = subtree(g, refs.shoulder);
+  set.aimBody = frameOf(g, aimRot, armSet, null, refs);
+  set.aimArm = frameOf(g, aimRot, null, armSet, refs);
+  var pals = palettesOf(g);
+  set.palTeam = pals.palTeam; set.palHit = pals.palHit;
+  return set;
+}
+function bakeSimple(g, originNodeName){
+  // weapons/projectiles: bake around an origin (grip node if named,
+  // otherwise the bounds centre), faces in that local space.
+  var first = bakePose(g, null, { scale: SCALE, palette: [], paletteByMaterial: true });
+  var origin = null;
+  if (originNodeName) {
+    var gi = findNode(g, originNodeName);
+    if (gi >= 0) origin = first.nodePos.get(gi);
+  }
+  if (!origin) {
+    // centre of the first bake's bounds, converted from game px back
+    // to GLB metres (game y is -GLB y).
+    var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    first.faces.forEach(function(f){ f.p.forEach(function(p){ for (var i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], p[i]); mx[i] = Math.max(mx[i], p[i]); } }); });
+    origin = [((mn[0] + mx[0]) / 2) / SCALE, -((mn[1] + mx[1]) / 2) / SCALE, ((mn[2] + mx[2]) / 2) / SCALE];
+  }
+  var b = bakePose(g, null, { scale: SCALE, palette: [], paletteByMaterial: true, origin: origin });
+  var pal = g.json.materials.map(function(m){ return hexOf((m.pbrMetallicRoughness || {}).baseColorFactor || [1,1,1,1]); });
+  return { flat: flatOf(b.faces), pal: pal };
+}
+function bakePart(g, nodeName){
+  var only = new Set([findNode(g, nodeName)]);
+  var b = bakePose(g, null, { scale: SCALE, palette: [], paletteByMaterial: true, only: only });
+  var pal = g.json.materials.map(function(m){ return hexOf((m.pbrMetallicRoughness || {}).baseColorFactor || [1,1,1,1]); });
+  var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+  b.faces.forEach(function(f){ f.p.forEach(function(p){ for (var i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], p[i]); mx[i] = Math.max(mx[i], p[i]); } }); });
+  var out = [];
+  b.faces.forEach(function(f){
+    out.push(f.c);
+    f.p.forEach(function(p){ out.push((p[0] - mn[0]) / ((mx[0] - mn[0]) || 1), (p[1] - mn[1]) / ((mx[1] - mn[1]) || 1), (p[2] - (mn[2] + mx[2]) / 2) / ((mx[2] - mn[2]) || 1)); });
+  });
+  return { flat: out, pal: pal };
+}
+
+/* ---------- asset loading ---------- */
+var P = { soldiers: {}, weapons: {}, shells: {}, parts: {}, failed: {} };
+function fetchGLB(name){
+  return fetch(MODEL_BASE + name + '.glb').then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); }).then(function(ab){ return parseGLB(ab); });
+}
+function loadSoldier(cls, file){
+  fetchGLB(file).then(function(g){ P.soldiers[cls] = bakeSoldierClass(g); }).catch(function(){ P.failed[cls] = 1; });
+}
+function loadSimple(store, key, file, originNode){
+  fetchGLB(file).then(function(g){ P[store][key] = bakeSimple(g, originNode); }).catch(function(){ P.failed[key] = 1; });
+}
+function loadParts(){
+  fetchGLB('bunker_modular').then(function(g){ P.parts.concrete = bakePart(g, 'block_00'); P.parts.roof = bakePart(g, 'block_01'); }).catch(function(){ P.failed.parts = 1; });
+  fetchGLB('sandbag_wall').then(function(g){ P.parts.sandbag = bakePart(g, 'bag_0_0'); }).catch(function(){ P.failed.parts = 1; });
+}
+var isAuthority = false;
+try { isAuthority = (typeof authoritativeWorker !== 'undefined' && !!authoritativeWorker); } catch (e) {}
+if (!isAuthority) {
+  loadSoldier('scout', 'soldier_blue_scout');
+  loadSoldier('commander', 'soldier_blue_commander');
+  loadSoldier('engineer', 'soldier_blue_engineer');
+  loadSoldier('medic', 'soldier_blue_medic');
+  loadSimple('weapons', 'rifle', 'rifle', 'grip');
+  loadSimple('weapons', 'shotgun', 'shotgun', 'grip');
+  loadSimple('weapons', 'launcher', 'launcher', 'grip');
+  loadSimple('weapons', 'mortar', 'mortar', 'grip');
+  loadSimple('weapons', 'grenade', 'grenade', null);
+  loadSimple('weapons', 'medkit', 'medkit', null);
+  loadSimple('weapons', 'shield', 'shield', null);
+  loadSimple('shells', 'rocket', 'rocket_projectile', null);
+  loadSimple('shells', 'mortar', 'mortar_projectile', null);
+  loadSimple('shells', 'rifle', 'rifle_tracer', null);
+  loadSimple('shells', 'shotgun', 'shotgun_pellet', null);
+  loadSimple('shells', 'grenade', 'grenade', null);
+  loadParts();
+}
+
+/* ---------- mesh assembly (cached) ---------- */
+var meshCache = new Map();
+function cached(key, build){
+  var L = meshCache.get(key);
+  if (!L) { if (meshCache.size > 500) meshCache.clear(); L = build(); meshCache.set(key, L); }
+  return L;
+}
+function pushFlat(L, flat, pal, mirror){
+  for (var i = 0; i < flat.length; i += 10) {
+    var p = [[flat[i+1], flat[i+2], flat[i+3]], [flat[i+4], flat[i+5], flat[i+6]], [flat[i+7], flat[i+8], flat[i+9]]];
+    if (mirror) { for (var j = 0; j < 3; j++) p[j][0] = -p[j][0]; p.reverse(); }
+    L.push({ p: p, col: pal[flat[i]] });
+  }
+}
+function pushXform(L, flat, pal, mirror, px, py, ang, ox, oy){
+  var cos = Math.cos(ang), sin = Math.sin(ang);
+  for (var i = 0; i < flat.length; i += 10) {
+    var p = [];
+    for (var j = 0; j < 3; j++) {
+      var x = flat[i+1+j*3], y = flat[i+2+j*3], z = flat[i+3+j*3];
+      var dx = x - px, dy = y - py;
+      p.push([px + cos * dx - sin * dy + (ox || 0), py + sin * dx + cos * dy + (oy || 0), z]);
+    }
+    if (mirror) { for (var k = 0; k < 3; k++) p[k][0] = -p[k][0]; p.reverse(); }
+    L.push({ p: p, col: pal[flat[i]] });
+  }
+}
+var WEAPON_OF = { rifle: 'rifle', shotgun: 'shotgun', rocket: 'launcher', mortar: 'mortar', grenade: 'grenade', medkit: 'medkit', shield: 'shield' };
+function classOf(u){
+  if (u.role === 'Engineer') return 'engineer';
+  if (u.role === 'Medic') return 'medic';
+  if (u.i === 0) return 'commander';
+  return 'scout';
+}
+function lowMode(){ try { return !!(typeof visualOptions !== 'undefined' && visualOptions.low); } catch (e) { return false; } }
+
+var prevSoldierMesh = null, prevDrawForts = null, prevRender = null;
+try { prevSoldierMesh = soldierMesh; } catch (e) {}
+try { prevDrawForts = drawFortifications; } catch (e) {}
+try { prevRender = render; } catch (e) {}
+
+function premiumSoldierMesh(u, pose){
+  if (isAuthority || lowMode() || !prevSoldierMesh) return prevSoldierMesh(u, pose);
+  var cls = classOf(u);
+  var set = P.soldiers[cls];
+  var is = false, v = null;
+  try { is = (typeof active !== 'undefined' && u === active && typeof stage !== 'undefined' && stage !== 'menu'); } catch (e) {}
+  try { v = (typeof visualShots !== 'undefined' && visualShots && visualShots.get) ? visualShots.get(u.id) : null; } catch (e) {}
+  var w = 'rifle';
+  try { w = is && typeof weapon !== 'undefined' ? weapon : 'rifle'; } catch (e) {}
+  var wkey = WEAPON_OF[w] || null;
+  if (!set || (wkey && !P.weapons[wkey])) return prevSoldierMesh(u, pose);
+  var mirror = (u.face || 1) < 0;
+  var moving = false;
+  try { moving = is && stage === 'aim' && (hold || keys.a || keys.d || keys.ArrowLeft || keys.ArrowRight || (turn === 1 && aiPlan && aiPlan.move)); } catch (e) {}
+  var air = Math.abs(u.vy) > 25;
+  var pal = u.hit ? set.palHit[u.t] : set.palTeam[u.t];
+  var key, build;
+  if (v && v.w === 'kick' && v.age < 0.48) {
+    var kf = v.age < 0.24 ? 0 : 1;
+    key = cls + '|kick' + kf + '|' + u.t + '|' + (u.hit ? 1 : 0) + '|' + (mirror ? 1 : 0);
+    build = function(){ var L = []; pushFlat(L, set.kick[kf].flat, pal, mirror); return L; };
+  } else if (v && v.w === 'grenade' && v.age < 0.35) {
+    key = cls + '|throw|' + u.t + '|' + (u.hit ? 1 : 0) + '|' + (mirror ? 1 : 0);
+    build = function(){ var L = []; pushFlat(L, set.throwF.flat, pal, mirror); pushWeaponAt(L, wkey, set.throwF, mirror); return L; };
+  } else if (v && v.age < 0.18) {
+    key = cls + '|recoil|' + u.t + '|' + (u.hit ? 1 : 0) + '|' + (mirror ? 1 : 0) + '|' + w;
+    build = function(){ var L = []; pushFlat(L, set.recoil.flat, pal, mirror); pushWeaponAt(L, wkey, set.recoil, mirror); return L; };
+  } else if (is) {
+    var aRad = 0;
+    try { aRad = (typeof angle !== 'undefined' ? angle : -24) * Math.PI / 180; } catch (e) {}
+    var aFace = mirror ? Math.PI - aRad : aRad;
+    var bucket = Math.round(aFace * 180 / Math.PI / 1.5);
+    key = cls + '|aim' + bucket + '|' + u.t + '|' + (u.hit ? 1 : 0) + '|' + (mirror ? 1 : 0) + '|' + w;
+    build = function(){
+      var L = [];
+      pushFlat(L, set.aimBody.flat, pal, mirror);
+      var sh = set.aimArm.shoulder;
+      var delta = aFace - set.aimArm.armAngle;
+      pushXform(L, set.aimArm.flat, pal, mirror, sh[0], sh[1], delta, 0, 0);
+      var cos = Math.cos(delta), sin = Math.sin(delta);
+      var sk = set.aimArm.socket;
+      var rsock = [sh[0] + cos * (sk[0] - sh[0]) - sin * (sk[1] - sh[1]), sh[1] + sin * (sk[0] - sh[0]) + cos * (sk[1] - sh[1]), sk[2]];
+      if (wkey) pushXform(L, P.weapons[wkey].flat, P.weapons[wkey].pal, mirror, 0, 0, aFace, rsock[0], rsock[1]);
+      return L;
+    };
+  } else if (moving) {
+    var wf = Math.floor((((u.walk / 6.2832) % 1) + 1) % 1 * 4) % 4;
+    key = cls + '|walk' + wf + '|' + u.t + '|' + (u.hit ? 1 : 0) + '|' + (mirror ? 1 : 0);
+    build = function(){ var L = []; pushFlat(L, set.walk[wf].flat, pal, mirror); pushWeaponAt(L, 'rifle', set.walk[wf], mirror); return L; };
+  } else if (air) {
+    key = cls + '|jump|' + u.t + '|' + (u.hit ? 1 : 0) + '|' + (mirror ? 1 : 0);
+    build = function(){ var L = []; pushFlat(L, set.jump.flat, pal, mirror); pushWeaponAt(L, 'rifle', set.jump, mirror); return L; };
+  } else if (typeof stage !== 'undefined' && stage === 'menu') {
+    var fi = Math.floor((((typeof artTime !== 'undefined' ? artTime : 0) / 1.5 + u.id * 0.37) % 1) * 2) % 2;
+    key = cls + '|idle' + fi + '|' + u.t + '|' + (mirror ? 1 : 0);
+    build = function(){ var L = []; pushFlat(L, set.idle[fi].flat, pal, mirror); pushWeaponAt(L, 'rifle', set.idle[fi], mirror); return L; };
+  } else {
+    var ri = Math.floor((((typeof artTime !== 'undefined' ? artTime : 0) / 1.0 + u.id * 0.37) % 1) * 2) % 2;
+    key = cls + '|ready' + ri + '|' + u.t + '|' + (u.hit ? 1 : 0) + '|' + (mirror ? 1 : 0);
+    build = function(){ var L = []; pushFlat(L, set.ready[ri].flat, pal, mirror); pushWeaponAt(L, 'rifle', set.ready[ri], mirror); return L; };
+  }
+  return cached(u.id + '|' + key, build);
+}
+function pushWeaponAt(L, wkey, frame, mirror){
+  if (!wkey || !P.weapons[wkey]) return;
+  pushXform(L, P.weapons[wkey].flat, P.weapons[wkey].pal, mirror, 0, 0, frame.armAngle, frame.socket[0], frame.socket[1]);
+}
+
+var fortCache = { sig: '', L: null };
+function premiumDrawFortifications(){
+  if (isAuthority || lowMode() || !prevDrawForts) return prevDrawForts();
+  if (!P.parts.concrete || !P.parts.sandbag) return prevDrawForts();
+  try {
+    var sig = '';
+    for (var i = 0; i < forts.length; i++) { var b0 = forts[i]; sig += b0.x + ',' + b0.y + ',' + b0.w + ',' + b0.h + ',' + (b0.dead ? 1 : 0) + ';'; }
+    if (sig !== fortCache.sig) {
+      var L = [];
+      for (var j = 0; j < forts.length; j++) {
+        var b = forts[j];
+        if (b.dead) continue;
+        var part = P.parts[b.material] || P.parts.concrete;
+        var flat = part.flat, pal = part.pal;
+        for (var k = 0; k < flat.length; k += 10) {
+          var p = [];
+          for (var m = 0; m < 3; m++) p.push([b.x + flat[k+1+m*3] * b.w, (b.y - b.h) + flat[k+2+m*3] * b.h, flat[k+3+m*3] * 15]);
+          L.push({ p: p, col: pal[flat[k]] });
+        }
+      }
+      fortCache = { sig: sig, L: L };
+    }
+    drawMesh(fortCache.L);
+    for (var n = 0; n < forts.length; n++) {
+      var bb = forts[n];
+      if (bb.dead) continue;
+      ctx.strokeStyle = '#343b3aaa'; ctx.strokeRect(bb.x, bb.y - bb.h, bb.w, bb.h);
+      if (bb.hp < bb.max * .75) {
+        ctx.strokeStyle = '#252b2c'; ctx.beginPath(); ctx.moveTo(bb.x + 4, bb.y - bb.h + 2); ctx.lineTo(bb.x + bb.w * .55, bb.y - bb.h * .5); ctx.lineTo(bb.x + bb.w * .4, bb.y - 2); ctx.stroke();
+        ctx.fillStyle = '#10171bbc'; ctx.fillRect(bb.x, bb.y - bb.h - 4, bb.w, 2);
+        ctx.fillStyle = '#d7b375'; ctx.fillRect(bb.x, bb.y - bb.h - 4, bb.w * Math.max(0, bb.hp / bb.max), 2);
+      }
+    }
+  } catch (e) {
+    return prevDrawForts();
+  }
+}
+
+var SHELL_OF = { rifle: 'rifle', shotgun: 'shotgun', rocket: 'rocket', mortar: 'mortar', grenade: 'grenade', impact: 'grenade' };
+var SHELL_SCALE = { rifle: 1.5, shotgun: 2.0, rocket: 1.8, mortar: 1.8, grenade: 1.2 };
+function drawShells(){
+  if (typeof projectiles === 'undefined' || !projectiles || !projectiles.length) return;
+  var L = [];
+  for (var i = 0; i < projectiles.length; i++) {
+    var p = projectiles[i];
+    var key = SHELL_OF[p.w];
+    var model = key && P.shells[key];
+    if (!model) continue;
+    var ang = Math.atan2(p.vy || 0, p.vx || 0);
+    if (p.w === 'grenade' || p.w === 'impact') ang += (p.age || 0) * 9;
+    var sc = SHELL_SCALE[key] || 1;
+    var cos = Math.cos(ang), sin = Math.sin(ang);
+    var flat = model.flat, pal = model.pal;
+    for (var k = 0; k < flat.length; k += 10) {
+      var pts = [];
+      for (var m = 0; m < 3; m++) {
+        var x = flat[k+1+m*3] * sc, y = flat[k+2+m*3] * sc, z = flat[k+3+m*3];
+        pts.push([p.x + cos * x - sin * y, p.y + sin * x + cos * y, z]);
+      }
+      L.push({ p: pts, col: pal[flat[k]] });
+    }
+  }
+  if (L.length) drawMesh(L);
+}
+function premiumRender(){
+  prevRender();
+  if (isAuthority || lowMode()) return;
+  try {
+    if (typeof stage === 'undefined' || stage === 'menu') return;
+    if (typeof projectiles === 'undefined' || !projectiles || !projectiles.length) return;
+    ctx.save();
+    ctx.scale(1, camera.scale);
+    ctx.translate(0, -camera.top);
+    try { if (typeof shake !== 'undefined' && shake && visualOptions.shake) ctx.translate(Math.sin(elapsed * 91) * shake * .5, Math.cos(elapsed * 72) * shake * .35); } catch (e) {}
+    drawShells();
+    ctx.restore();
+  } catch (e) {}
+}
+
+try { if (prevSoldierMesh && !isAuthority) soldierMesh = premiumSoldierMesh; } catch (e) {}
+try { if (prevDrawForts && !isAuthority) drawFortifications = premiumDrawFortifications; } catch (e) {}
+try { if (prevRender && !isAuthority) render = premiumRender; } catch (e) {}
+window.__FL_PACK84 = {
+  ready: function(){ return { soldiers: Object.keys(P.soldiers), weapons: Object.keys(P.weapons), shells: Object.keys(P.shells), parts: Object.keys(P.parts), failed: Object.keys(P.failed) }; },
+  cacheSize: function(){ return meshCache.size; }
 };
 })();
 </script>
