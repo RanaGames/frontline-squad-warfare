@@ -1935,13 +1935,13 @@ setInterval(function(){
 setInterval(function(){
   var m = document.getElementById('menu');
   if (m) {
-    if (m.innerHTML.indexOf('VERSION 79.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 79.0', 'VERSION 85.0');
-    else if (m.innerHTML.indexOf('VERSION 78.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 78.0', 'VERSION 85.0');
-    else if (m.innerHTML.indexOf('VERSION 76.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 76.0', 'VERSION 85.0');
+    if (m.innerHTML.indexOf('VERSION 79.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 79.0', 'VERSION 87.0');
+    else if (m.innerHTML.indexOf('VERSION 78.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 78.0', 'VERSION 87.0');
+    else if (m.innerHTML.indexOf('VERSION 76.0') !== -1) m.innerHTML = m.innerHTML.replace('VERSION 76.0', 'VERSION 87.0');
   }
   var vs = document.querySelectorAll('.hq-version');
   for (var i = 0; i < vs.length; i++) {
-    if (vs[i].textContent.indexOf('COMMAND HQ') !== -1 && vs[i].textContent !== 'V85.0 / COMMAND HQ') vs[i].textContent = 'V85.0 / COMMAND HQ';
+    if (vs[i].textContent.indexOf('COMMAND HQ') !== -1 && vs[i].textContent !== 'V87.0 / COMMAND HQ') vs[i].textContent = 'V87.0 / COMMAND HQ';
   }
 }, 600);
 
@@ -2937,15 +2937,30 @@ var P = { soldiers: {}, weapons: {}, shells: {}, parts: {}, failed: {} };
 function fetchGLB(name){
   return fetch(MODEL_BASE + name + '.glb').then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.arrayBuffer(); }).then(function(ab){ return parseGLB(ab); });
 }
+/* Phone networks drop fetches: a model that fails once must not be
+   lost for the whole session (that was the v84 bug — two soldier
+   classes never arrived on Inaam's phone, so engineers/medics stayed
+   on the old renderer all session). Every asset retries with
+   backoff before it is given up on. */
+function attempt(fn, tries, delayMs){
+  return fn().catch(function(e){
+    if (tries <= 0) throw e;
+    return new Promise(function(res){ setTimeout(res, delayMs); }).then(function(){ return attempt(fn, tries - 1, delayMs * 2); });
+  });
+}
 function loadSoldier(cls, file){
-  fetchGLB(file).then(function(g){ P.soldiers[cls] = bakeSoldierClass(g); }).catch(function(){ P.failed[cls] = 1; });
+  attempt(function(){ return fetchGLB(file).then(function(g){ P.soldiers[cls] = bakeSoldierClass(g); }); }, 3, 600)
+    .catch(function(){ P.failed[cls] = 1; });
 }
 function loadSimple(store, key, file, originNode){
-  fetchGLB(file).then(function(g){ P[store][key] = bakeSimple(g, originNode); }).catch(function(){ P.failed[key] = 1; });
+  attempt(function(){ return fetchGLB(file).then(function(g){ P[store][key] = bakeSimple(g, originNode); }); }, 3, 600)
+    .catch(function(){ P.failed[key] = 1; });
 }
 function loadParts(){
-  fetchGLB('bunker_modular').then(function(g){ P.parts.concrete = bakePart(g, 'block_00'); P.parts.roof = bakePart(g, 'block_01'); }).catch(function(){ P.failed.parts = 1; });
-  fetchGLB('sandbag_wall').then(function(g){ P.parts.sandbag = bakePart(g, 'bag_0_0'); }).catch(function(){ P.failed.parts = 1; });
+  attempt(function(){ return fetchGLB('bunker_modular').then(function(g){ P.parts.concrete = bakePart(g, 'block_00'); P.parts.roof = bakePart(g, 'block_01'); }); }, 3, 600)
+    .catch(function(){ P.failed.parts = 1; });
+  attempt(function(){ return fetchGLB('sandbag_wall').then(function(g){ P.parts.sandbag = bakePart(g, 'bag_0_0'); }); }, 3, 600)
+    .catch(function(){ P.failed.parts = 1; });
 }
 var isAuthority = false;
 try { isAuthority = (typeof authoritativeWorker !== 'undefined' && !!authoritativeWorker); } catch (e) {}
@@ -3020,7 +3035,13 @@ function premiumSoldierMesh(u, pose){
   var w = 'rifle';
   try { w = is && typeof weapon !== 'undefined' ? weapon : 'rifle'; } catch (e) {}
   var wkey = WEAPON_OF[w] || null;
-  if (!set || (wkey && !P.weapons[wkey])) return prevSoldierMesh(u, pose);
+  /* Only a missing soldier class falls back now. A missing weapon
+     model must NOT drag the whole soldier back to the old renderer
+     (the other half of the v84 flicker: selecting a weapon whose
+     model had not arrived swapped the soldier's whole body). The
+     weapon draws are guarded individually below — the soldier stays
+     premium and simply holds nothing until the model lands. */
+  if (!set) return prevSoldierMesh(u, pose);
   var mirror = (u.face || 1) < 0;
   var moving = false;
   try { moving = is && stage === 'aim' && (hold || keys.a || keys.d || keys.ArrowLeft || keys.ArrowRight || (turn === 1 && aiPlan && aiPlan.move)); } catch (e) {}
@@ -3052,7 +3073,7 @@ function premiumSoldierMesh(u, pose){
       var cos = Math.cos(delta), sin = Math.sin(delta);
       var sk = set.aimArm.socket;
       var rsock = [sh[0] + cos * (sk[0] - sh[0]) - sin * (sk[1] - sh[1]), sh[1] + sin * (sk[0] - sh[0]) + cos * (sk[1] - sh[1]), sk[2]];
-      if (wkey) pushXform(L, P.weapons[wkey].flat, P.weapons[wkey].pal, mirror, 0, 0, aFace, rsock[0], rsock[1]);
+      if (wkey && P.weapons[wkey]) pushXform(L, P.weapons[wkey].flat, P.weapons[wkey].pal, mirror, 0, 0, aFace, rsock[0], rsock[1]);
       return L;
     };
   } else if (moving) {
